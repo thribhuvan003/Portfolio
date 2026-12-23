@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ece7de">
-<meta name="description" content="Thribhuvan P, software engineering intern at Rhino Stream Technologies. 13 fixes merged into Svelte, Prisma, SolidJS and Supabase, plus the products I’ve shipped and my résumé.">
+<meta name="description" content="Thribhuvan P, software engineering intern at Rhino Stream Technologies. 21 pull requests merged into open-source projects including Svelte, Prisma, Directus and Apache Beam, plus the products I’ve shipped and my résumé.">
 <meta name="author" content="Thribhuvan">
 <title>Thribhuvan | Software Engineering Intern</title>
 <link rel="canonical" href="https://thribhuvan0.vercel.app/">
 <meta property="og:title" content="Thribhuvan | Software Engineering Intern">
-<meta property="og:description" content="Software engineering intern at Rhino Stream Technologies. 13 fixes merged into Svelte, Prisma, SolidJS and Supabase, plus shipped products and my résumé.">
+<meta property="og:description" content="Software engineering intern at Rhino Stream Technologies. 21 pull requests merged into open-source projects including Svelte, Prisma, Directus and Apache Beam, plus shipped products and my résumé.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thribhuvan0.vercel.app/">
 <meta property="og:image" content="https://thribhuvan0.vercel.app/assets/profile/thribhuvan-portrait.jpg">
@@ -286,7 +286,34 @@
   }
   /* Photo column is pinned: the intro text scrolls past it, so the portrait is
      visible the moment the window opens and stays there. */
-  .os-projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; align-items: start; }
+  .os-projects-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; max-width: 760px; margin: 0 auto; }
+  .os-proj { overflow: hidden; border: 1px solid var(--hair); border-radius: 14px; background: var(--glass); }
+  .os-proj-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--hair); background: var(--chip); }
+  .os-proj-body { display: grid; gap: 8px; padding: 20px 22px 22px; }
+  .os-proj-body h3 { margin: 0; color: var(--ink); font-size: 22px; font-weight: 680; line-height: 1.2; letter-spacing: -0.02em; }
+  .os-proj-body p { margin: 0; max-width: 64ch; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+  .os-proj-body .os-proj-sum { color: var(--ink); font-size: 16px; font-weight: 560; line-height: 1.45; }
+  .os-proj-body .os-proj-stack { font-size: 13px; }
+  .os-proj-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .os-proj-note { color: var(--ink-soft); font-size: 13px; padding-left: 4px; }
+  .os-oss { display: grid; gap: 26px; max-width: 760px; margin: 0 auto; }
+  .os-oss h3 { margin: 0; color: var(--ink); font-size: clamp(22px,3.2vw,28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+  .os-oss header p { margin: 10px 0 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+  .os-oss h4 { margin: 0 0 4px; color: var(--ink); font-size: 15px; font-weight: 660; }
+  .os-pr-top { display: grid; gap: 10px; }
+  .os-pr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--hair); color: var(--ink); }
+  .os-pr strong { font-size: 14px; font-weight: 640; overflow-wrap: anywhere; }
+  .os-pr-num { color: var(--ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .os-pr-did { grid-column: 1 / -1; max-width: 68ch; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+  .os-pr:hover strong { color: var(--accent); }
+  .os-pr:focus-visible, .os-film-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .os-pr.is-top { padding: 16px 18px; border: 1px solid var(--hair); border-radius: 12px; background: var(--glass); }
+  .os-pr.is-top strong { font-size: 16px; }
+  .os-film { max-width: 860px; margin: 0 auto; }
+  .os-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #f0ece4; }
+  .os-film figcaption { margin-top: 12px; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+  .os-film-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 12px; border: 1px solid var(--hair); border-radius: 10px; background: var(--chip); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .os-film-open:hover { color: var(--accent); }
   .os-oss-layout { display: grid; grid-template-columns: 250px 1fr; gap: 24px; }
   .os-oss-row { display: grid; grid-template-columns: 150px 1fr 16px; align-items: center; gap: 12px; }
   .os-oss-finder-row { display: grid; grid-template-columns: 30px minmax(0,0.9fr) minmax(0,1.1fr) 14px; align-items: center; gap: 14px; }
@@ -560,7 +587,8 @@
     .os-dock-btn { width: 44px; height: 44px; }
     .os-dock-icon { width: 40px !important; height: 40px !important; border-radius: 11px !important; }
     .os-dock-icon svg { width: 22px !important; height: 22px !important; }
-    .os-projects-grid { grid-template-columns: 1fr; gap: 12px; }
+    .os-projects-grid { gap: 18px; }
+    .os-proj-body { padding: 16px; }
     .os-oss-row { grid-template-columns: 1fr 16px; gap: 10px; }
     .os-oss-row > span:first-child { grid-column: 1 / -1; }
     .os-oss-finder-row { grid-template-columns: 30px minmax(0,1fr) 14px; gap: 10px; }
@@ -607,9 +635,6 @@
   .os-hero { padding: 24px 24px calc(min(52vh, 490px) + 32px); }
   .os-hero-title { font-size: min(15cqw, 18vh, 180px); }
   .os-gallery-tile { display: block; width: 100%; padding: 0; text-align: left; font: inherit; }
-  .os-projects-grid article h3 { font-size: 19px !important; }
-  .os-projects-grid article p { font-size: 14px !important; line-height: 1.6 !important; }
-  .os-projects-grid article a { min-height: 44px !important; font-size: 13px !important; }
   .os-dock-btn:focus-visible, .os-chip-btn:focus-visible, .os-folder-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   @media (max-width: 699px) {
     .os-hero { padding: 80px 18px 160px; }
@@ -873,7 +898,7 @@
     <div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;container-type:inline-size">
       <h1 data-wm="true" class="os-hero-title" style="display:block;width:100%;margin:0;font-family:'Grand Hotel',cursive;text-align:center;font-weight:400;letter-spacing:0.006em;line-height:1;color:var(--wordmark);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 28%,rgba(0,0,0,0.55) 36%,rgba(0,0,0,0.18) 43%,transparent 50%);mask-image:linear-gradient(90deg,#000 0%,#000 28%,rgba(0,0,0,0.55) 36%,rgba(0,0,0,0.18) 43%,transparent 50%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:wm-draw 1.9s cubic-bezier(0.32,0.02,0.18,1) 0.4s both">Thribhuvan</h1>
       <p class="os-hero-role">Software Engineering Intern at Rhino Stream Technologies</p>
-      <p class="os-hero-intro">{{ ossCount }} fixes merged into Svelte, Prisma, SolidJS and Supabase.<br>{{ projectCount }} products of my own, {{ liveCount }} live.</p>
+      <p class="os-hero-intro">{{ ossCount }} pull requests merged across {{ ossRepoCount }} open-source projects, including Svelte, Prisma, Directus and Apache Beam.<br>{{ projectCount }} products of my own, all live.</p>
       <aside class="os-quote" aria-label="Quotes I keep near. Focus or tap to pause." tabindex="0">
         <div class="os-quote-body {{ quoteAnimClass }}" aria-live="off">
           <svg class="os-quote-mark" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path fill="currentColor" d="M0 20V12.2C0 5.6 3.2 1.5 9.6 0l1.3 2.6C7.6 3.8 6 6 5.8 9.4H10.6V20H0Zm15.2 0V12.2C15.2 5.6 18.4 1.5 24.8 0l1.2 2.6c-3.3 1.2-4.9 3.4-5.1 6.8h4.8V20H15.2Z"/></svg>
@@ -955,7 +980,7 @@
             <section class="os-scroll" style="{{ contentStyle }}">
               <sc-if value="{{ atRoot }}" hint-placeholder-val="{{ true }}">
                 <div class="os-folder-grid">
-                  <sc-for list="{{ folders }}" as="folder" hint-placeholder-count="4">
+                  <sc-for list="{{ rootFolders }}" as="folder" hint-placeholder-count="4">
                     <button type="button" class="os-folder-tile" onClick="{{ folder.select }}">
                       <span class="os-folder-icon" aria-hidden="true">
                         <svg viewBox="0 0 96 78" width="84" height="84" style="width:100%;height:100%;display:block;pointer-events:none;overflow:visible" aria-hidden="true">
@@ -976,30 +1001,29 @@
                     </button>
                   </sc-for>
                 </div>
+                <button type="button" class="os-film-open" onClick="{{ showFilm }}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+                  Watch the short film
+                </button>
               </sc-if>
 
               <sc-if value="{{ folderIsProjects }}" hint-placeholder-val="{{ false }}">
                 <div class="os-projects-grid">
-                  <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
-                    <article style="display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--hair);border-radius:14px;background:var(--glass);box-shadow:0 14px 34px rgba(12,32,58,0.08), 0 1px 0 rgba(255,255,255,0.4) inset">
-                      <sc-if value="{{ p.image }}" hint-placeholder-val="{{ true }}">
-                        <div style="position:relative;height:146px;overflow:hidden;border-bottom:1px solid var(--hair);background:var(--chip)"><img src="{{ p.image }}" alt="{{ p.name }} screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-                      </sc-if>
-                      <div style="display:flex;flex-direction:column;gap:12px;flex:1;padding:15px">
-                        <div>
-                          <p style="margin:0 0 6px;color:var(--ink-faint);font-family:'Geist Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.17em;text-transform:uppercase">{{ p.name }}</p>
-                          <h3 style="margin:0;color:var(--ink);font-size:16px;font-weight:640;line-height:1.25;letter-spacing:-0.012em">{{ p.summary }}</h3>
-                          <p style="margin:7px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.5">{{ p.detail }}</p>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto">
-                          <sc-if value="{{ p.live }}" hint-placeholder-val="{{ true }}">
-                            <a href="{{ p.live }}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:6px;min-height:32px;border:1px solid var(--hair);border-radius:999px;background:var(--chip);padding:7px 13px;color:var(--ink);font-size:13px;font-weight:620">Live <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
-                          </sc-if>
+                  <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+                    <article class="os-proj">
+                      <img class="os-proj-shot" src="{{ p.image }}" alt="{{ p.alt }}" width="1440" height="810" loading="lazy" decoding="async">
+                      <div class="os-proj-body">
+                        <h3>{{ p.name }}</h3>
+                        <p class="os-proj-sum">{{ p.summary }}</p>
+                        <p>{{ p.detail }}</p>
+                        <p class="os-proj-stack">{{ p.stack }}</p>
+                        <div class="os-proj-links">
+                          <a href="{{ p.live }}" target="_blank" rel="noreferrer" class="os-btn-solid" aria-label="{{ p.liveLabel }}">Open live</a>
                           <sc-if value="{{ p.repo }}" hint-placeholder-val="{{ true }}">
-                          <a href="{{ p.repo }}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:6px;min-height:32px;border:1px solid var(--hair);border-radius:999px;background:var(--chip);padding:7px 13px;color:var(--ink);font-size:13px;font-weight:620">Code <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.12.08 1.7 1.16 1.7 1.16 1 .1.55 2.62 3.16 1.86.1-.73.39-1.23.71-1.51-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.1-2.95 0 0 .95-.3 3.08 1.14a10.6 10.6 0 0 1 5.6 0c2.13-1.44 3.07-1.14 3.07-1.14.6 1.53.22 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.34.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"></path></svg></a>
+                            <a href="{{ p.repo }}" target="_blank" rel="noreferrer" class="os-btn-ghost" aria-label="{{ p.codeLabel }}">Code</a>
                           </sc-if>
                           <sc-if value="{{ p.repoNote }}" hint-placeholder-val="{{ false }}">
-                            <span style="display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:7px 4px;color:var(--ink-soft);font-size:13px;font-weight:500"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ p.repoNote }}</span>
+                            <span class="os-proj-note">{{ p.repoNote }}</span>
                           </sc-if>
                         </div>
                       </div>
@@ -1037,11 +1061,11 @@
                     </div>
                   </header>
 
-                  <p class="os-ab-lead">At Rhino Stream I turn game-streaming telemetry into answers: why a WebRTC session dropped, where latency and jitter spiked. Outside work I ship my own products, like Tray and Unhold. When a tool I rely on breaks, I fix it upstream. That’s {{ ossCount }} merged fixes so far, in Svelte, Prisma, SolidJS and Supabase.</p>
+                  <p class="os-ab-lead">At Rhino Stream I turn game-streaming telemetry into answers: why a WebRTC session dropped, where latency and jitter spiked. Outside work I ship my own products, like Tray and TrustGrade, and send fixes upstream when I find a bug in an open-source tool.</p>
 
                   <dl class="os-ab-stats">
                     <div><dt>Merged upstream PRs</dt><dd>{{ ossCount }}</dd></div>
-                    <div><dt>Upstream repos</dt><dd>{{ ossRepoCount }}</dd></div>
+                    <div><dt>Open-source projects</dt><dd>{{ ossRepoCount }}</dd></div>
                     <div><dt>Live products</dt><dd>{{ liveCount }}</dd></div>
                   </dl>
 
@@ -1054,7 +1078,7 @@
                       </li>
                       <li>
                         <span class="os-ab-when">2026</span>
-                        <div><strong>Open-source contributor</strong><p>{{ ossCount }} merged fixes across {{ ossRepoCount }} repositories, including Svelte, Prisma, SolidJS and Supabase.</p></div>
+                        <div><strong>Open-source contributor</strong><p>Compiler, database and routing fixes in Svelte, Prisma, Directus and osm2pgrouting, plus Python examples for Apache Beam.</p></div>
                       </li>
                       <li>
                         <span class="os-ab-when">2022 – 2026</span>
@@ -1091,44 +1115,40 @@
               </sc-if>
 
               <sc-if value="{{ folderIsOss }}" hint-placeholder-val="{{ false }}">
-                <div style="display:grid;gap:16px">
-                  <div>
-                    <p style="margin:0 0 10px;color:var(--ink-faint);font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase">Open Source</p>
-                    <h3 style="margin:0;max-width:26ch;color:var(--ink);font-size:clamp(22px,3.2vw,29px);font-weight:700;line-height:1.1;letter-spacing:-0.03em;text-wrap:pretty">Fixes I sent back to the tools I build on.</h3>
-                    <p style="max-width:58ch;margin:14px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.65">Merged fixes for compiler behavior, data handling and authentication. Each entry links to the patch and maintainer review.</p>
+                <div class="os-oss">
+                  <header>
+                    <h3>Fixes I sent back to open source.</h3>
+                    <p>{{ ossCount }} pull requests merged across {{ ossRepoCount }} projects. Each one links to the patch and its review.</p>
+                  </header>
+                  <div class="os-pr-top">
+                    <sc-for list="{{ featuredOss }}" as="o" hint-placeholder-count="3">
+                      <a class="os-pr is-top" href="{{ o.url }}" target="_blank" rel="noreferrer">
+                          <strong>{{ o.repo }}</strong>
+                          <span class="os-pr-num">{{ o.num }}</span>
+                          <span class="os-pr-did">{{ o.did }}</span>
+                        </a>
+                    </sc-for>
                   </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:8px">
-                    <span class="os-skill-chip">Merged upstream</span>
-                    <span class="os-skill-chip">Svelte · Prisma · Supabase</span>
-                    <span class="os-skill-chip">Compilers · runtimes · client libraries</span>
-                  </div>
-                  <section style="border:1px solid var(--hair);border-radius:14px;background:var(--glass);padding:17px">
-                    <div style="display:grid">
-                      <sc-for list="{{ featuredOss }}" as="o" hint-placeholder-count="13">
-                        <a href="{{ o.url }}" target="_blank" rel="noreferrer" style="{{ o.rowStyle }}">
-                          <span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;min-width:0">
-                            <strong style="color:var(--ink);font-size:14px;font-weight:680;letter-spacing:-0.01em">{{ o.repo }}</strong>
-                            <span style="color:var(--ink-faint);font-size:11px">{{ o.what }}</span>
-
-                          </span>
-                          <span style="flex:0 0 auto;color:var(--ink-faint);font-family:'Geist Mono',monospace;font-size:12px;font-weight:600">{{ o.num }}</span>
-                          <span style="grid-column:1 / -1;min-width:0;color:var(--ink-soft);font-size:12px;line-height:1.55">{{ o.did }}</span>
+                  <sc-for list="{{ ossGroups }}" as="g" hint-placeholder-count="4">
+                    <section aria-label="{{ g.label }}">
+                      <h4>{{ g.label }}</h4>
+                      <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="5">
+                        <a class="os-pr" href="{{ o.url }}" target="_blank" rel="noreferrer">
+                          <strong>{{ o.repo }}</strong>
+                          <span class="os-pr-num">{{ o.num }}</span>
+                          <span class="os-pr-did">{{ o.did }}</span>
                         </a>
                       </sc-for>
-<details><summary style="cursor:pointer;padding:16px 0;font-size:14px;color:var(--accent)">View all {{ ossCount }} merged contributions</summary>                      <sc-for list="{{ remainingOss }}" as="o" hint-placeholder-count="13">
-                        <a href="{{ o.url }}" target="_blank" rel="noreferrer" style="{{ o.rowStyle }}">
-                          <span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;min-width:0">
-                            <strong style="color:var(--ink);font-size:14px;font-weight:680;letter-spacing:-0.01em">{{ o.repo }}</strong>
-                            <span style="color:var(--ink-faint);font-size:11px">{{ o.what }}</span>
-
-                          </span>
-                          <span style="flex:0 0 auto;color:var(--ink-faint);font-family:'Geist Mono',monospace;font-size:12px;font-weight:600">{{ o.num }}</span>
-                          <span style="grid-column:1 / -1;min-width:0;color:var(--ink-soft);font-size:12px;line-height:1.55">{{ o.did }}</span>
-                        </a>
-                      </sc-for></details>
-                    </div>
-                  </section>
+                    </section>
+                  </sc-for>
                 </div>
+              </sc-if>
+
+              <sc-if value="{{ folderIsFilm }}" hint-placeholder-val="{{ false }}">
+                <figure class="os-film">
+                  <video src="assets/film/thribhuvan-film.mp4" poster="assets/film/thribhuvan-film-poster.jpg" controls="controls" playsinline="playsinline" preload="none" width="1920" height="1080" aria-label="Short film about Thribhuvan’s merged fixes and live products"></video>
+                  <figcaption>Three merged fixes and five products, in about twenty seconds. The animations illustrate the bugs, and the product screens are real captures.</figcaption>
+                </figure>
               </sc-if>
 
               <sc-if value="{{ folderIsResume }}" hint-placeholder-val="{{ false }}">
@@ -1454,7 +1474,8 @@ const L = {
   trayLive: "https://trayy.vercel.app",
   unholdRepo: "https://github.com/thribhuvan003/unhold",
   unholdLive: "https://unhold.live",
-  tabmindRepo: "https://github.com/thribhuvan003/tabmind",
+  trustRepo: "https://github.com/thribhuvan003/trustgrade",
+  trustLive: "https://trustgrade.vercel.app",
   gateosLive: "https://gateeee.vercel.app",
   aquaRepo: "https://github.com/thribhuvan003/AquaVision-Web",
   aquaLive: "https://huggingface.co/spaces/mark2423432/AquaVision",
@@ -1506,9 +1527,9 @@ const GEOM = {
 // Shared content for the project cards and résumé view.
 const PROJECTS = [
   {
-    name: "Unhold", summary: "A workspace for bank-account and UPI freeze cases.",
-    detail: "Organises evidence and drafts letters for the user to review and send. I built the interfaces, private storage and background workflow with retries and audit logs.",
-    image: "assets/shots/unhold-1.png", live: L.unholdLive, repo: L.unholdRepo,
+    name: "Unhold", summary: "A case file for when a bank or UPI account is frozen.",
+    detail: "It organises your evidence and drafts the letters. You review, sign and send each one yourself, because the tool never contacts the bank.",
+    image: "assets/shots/unhold.jpg", live: L.unholdLive, repo: L.unholdRepo,
     bullets: [
       "Built a full-stack case workspace with Next.js, TypeScript, Supabase and Express that records what the bank actually said and organises the user’s evidence into a reviewable case file.",
       "Designed a 5-agent drafting pipeline on a deterministic state machine that produces a case-aware letter draft. The tool never contacts a bank and never sends anything — the user reviews, signs and sends it themselves, and escalation is gated on proof the previous letter went out.",
@@ -1517,9 +1538,9 @@ const PROJECTS = [
     stack: "Next.js 16, TypeScript, React, Node.js, Express, Supabase, REST APIs",
   },
   {
-    name: "Tray", summary: "Ordering, payments and live kitchen updates.",
-    detail: "Student, kitchen and admin portals on one platform. I built tenant isolation in PostgreSQL, verified payment webhooks and realtime order updates.",
-    image: "assets/shots/tray-1.png", live: L.trayLive, repo: L.trayRepo,
+    name: "Tray", summary: "UPI ordering for street stalls and campus canteens.",
+    detail: "Customers scan, pay and get a token while the kitchen sees the order live. The database keeps every stall’s orders separate, and a repeated payment webhook can’t settle an order twice.",
+    image: "assets/shots/tray.jpg", live: L.trayLive, repo: L.trayRepo,
     bullets: [
       "Delivered multi-tenant isolation with PostgreSQL row-level security on a single Next.js deployment, preventing cross-tenant data access across stalls and canteens.",
       "Built two payment paths — P2P UPI with no platform fee, and Razorpay webhooks verified by HMAC and made idempotent so the same webhook cannot settle an order twice.",
@@ -1528,9 +1549,9 @@ const PROJECTS = [
     stack: "Next.js 15, TypeScript, PostgreSQL, Supabase, Razorpay, Redis, Vercel, CI",
   },
   {
-    name: "GATE OS", summary: "A preparation workspace for GATE CS and IT aspirants.",
-    detail: "A study planner with a focus timer, notes and a PDF vault. I built per-user access rules for database records and stored files.",
-    image: null, live: L.gateosLive, repo: null, repoNote: "Source is private",
+    name: "GATE OS", summary: "A study workspace for GATE CS and IT aspirants.",
+    detail: "A planner, focus timer, notes and PDF vault in one place. Access rules in the database keep each student’s notes and files private.",
+    image: "assets/shots/gateos.jpg", live: L.gateosLive, repo: null, repoNote: "Source is private",
     bullets: [
       "Built on Next.js 16 with the App Router, React 19 and Tailwind v4, with Supabase Postgres, Auth and Storage behind it.",
       "Enforced isolation in the database rather than the application: row-level security on every table, per-user path prefixes on storage, and a cross-device test that proves one account cannot read another's rows or files.",
@@ -1539,9 +1560,9 @@ const PROJECTS = [
     stack: "Next.js 16, React 19, TypeScript, Tailwind v4, Supabase, Vitest, Playwright",
   },
   {
-    name: "AquaVision", summary: "Underwater image restoration that runs on CPU alone.",
-    detail: "A Python service that routes nine types of image degradation through restoration pipelines. Restores an image in about 0.8 seconds on CPU alone, with no GPU.",
-    image: "assets/shots/aqua-grid.png", live: L.aquaLive, repo: L.aquaRepo,
+    name: "AquaVision", summary: "Underwater photo restoration that runs without a GPU.",
+    detail: "It detects which of nine kinds of damage a photo has and picks the matching repair. One image takes about 0.8 seconds, measured on a fixed 48-image benchmark.",
+    image: "assets/shots/aquavision.jpg", live: L.aquaLive, repo: L.aquaRepo,
     bullets: [
       "Deployed a CPU-only enhancement service with Flask, PyTorch and OpenCV, processing images in about 0.8 s without GPU or paid inference cost.",
       "Improved restoration quality by +8.2 UCIQE and +3.6 dB PSNR on a 48-image benchmark by routing 9 degradation types through MobileNetV2.",
@@ -1550,14 +1571,15 @@ const PROJECTS = [
     stack: "Python, Flask, PyTorch, OpenCV, Docker, GitHub Actions, SQLite",
   },
   {
-    name: "TabMind", summary: "Local-first Chrome extension that turns a browsing session into summaries and tasks.",
-    detail: "Everything stays in local storage — no account, no sync, no server. Built for picking research back up after a day away.",
-    image: null, live: null, repo: L.tabmindRepo,
-    bullets: [], stack: "TypeScript, Chrome Extensions (MV3)",
+    name: "TrustGrade", summary: "Code grading where tests decide the marks and a teacher approves every AI answer.",
+    detail: "Student code runs in throwaway containers with no network. A Postgres trigger blocks any AI answer that hasn’t gone through review, even if the app is bypassed.",
+    image: "assets/shots/trustgrade.jpg", live: L.trustLive, repo: L.trustRepo,
+    bullets: [], stack: "Next.js, Express, PostgreSQL, Prisma, Docker",
   },
 ];
 
-PROJECTS.sort((a, b) => (["Tray", "Unhold", "AquaVision", "GATE OS", "TabMind"].indexOf(a.name) - ["Tray", "Unhold", "AquaVision", "GATE OS", "TabMind"].indexOf(b.name)));
+const PROJECT_ORDER = ["Tray", "TrustGrade", "Unhold", "AquaVision", "GATE OS"];
+PROJECTS.sort((a, b) => PROJECT_ORDER.indexOf(a.name) - PROJECT_ORDER.indexOf(b.name));
 
 const ICON = (slug) => "https://cdn.simpleicons.org/" + slug;
 
@@ -1607,11 +1629,11 @@ const EXPERIENCE = [
   },
   {
     title: "Open-source contributor",
-    org: "Svelte · Prisma · Supabase · SolidJS · Nitro · WXT",
+    org: "Svelte · Prisma · Directus · Supabase · Apache Beam",
     when: "2026",
     notes: [
-      "Thirteen patches merged across eleven repositories, including Svelte, Prisma, SvelteKit, SolidJS, Nitro and Supabase.",
-      "One fix stopped a database driver from returning another row’s data. Another stopped a login session from surviving after sign-out.",
+      "One Prisma fix stopped a row from showing another row’s data. A Supabase fix stopped a login session from surviving sign-out.",
+      "A Directus fix stopped a schema update from deleting a whole collection by mistake.",
       "Added focused regression tests and worked through maintainer review.",
     ],
   },
@@ -1633,8 +1655,9 @@ const GALLERY = [
 const FOLDERS = [
   { id: "about", label: "About Me", note: "Profile and current focus" },
   { id: "projects", label: "Projects", note: "Selected products and engineering work" },
-  { id: "oss", label: "Open Source", note: "Merged fixes to tools I use daily" },
+  { id: "oss", label: "Open Source", note: "Merged pull requests" },
   { id: "resume", label: "Resume", note: "One page, PDF" },
+  { id: "film", label: "Film", note: "A short film about the work" },
 ];
 
 const RESUME_PDF = "assets/docs/Thribhuvan-P-Resume.pdf?v=20261122-3";
@@ -1643,53 +1666,62 @@ const RESUME_PDF = "assets/docs/Thribhuvan-P-Resume.pdf?v=20261122-3";
 // the embed switches to whatever track is actually playing.
 const SPOTIFY_PLAYLIST = "6I4LaQ2xHEAaiI9hSKQWfk";
 
-// Merged upstream PRs, verified against the GitHub API on 2026-08-11.
-// Newest first. Update this list rather than hardcoding a count anywhere in the copy.
+// Merged upstream PRs, verified against the GitHub API on 2026-12-23.
+// Private employer repositories are left out because visitors cannot open them.
+// Update this list rather than hardcoding a count anywhere in the copy.
 // Ordered by how much weight the repo carries with a reader, not by merge date, so the
 // strongest work is read first. Avoid literal {{ }} in these strings — the template
 // engine interpolates that syntax.
-// Star counts read from the GitHub API on 2026-08-11.
-const REPO_META = {
-  "sveltejs/svelte": { stars: "88.0k", what: "UI framework" },
-  "prisma/orm": { stars: "47.6k", what: "TypeScript ORM" },
-  "solidjs/solid": { stars: "35.8k", what: "Reactive UI library" },
-  "refined-github/refined-github": { stars: "31.9k", what: "GitHub browser extension" },
-  "sveltejs/kit": { stars: "20.7k", what: "Svelte app framework" },
-  "rjsf-team/react-jsonschema-form": { stars: "15.9k", what: "JSON Schema forms" },
-  "nitrojs/nitro": { stars: "11.1k", what: "Server toolkit" },
-  "wxt-dev/wxt": { stars: "10.3k", what: "Web extension framework" },
-  "supabase/supabase-js": { stars: "4.5k", what: "Official Supabase client" },
-  "sugarlabs/musicblocks": { stars: "860", what: "Educational music programming" },
-  "supabase/ssr": { stars: "202", what: "Supabase SSR auth" },
-};
-
 const OSS = [
-  { repo: 'sveltejs/svelte', num: 18521, title: 'Transform computed keys in keyed each-block destructuring patterns', area: 'compiler',
-    did: 'A keyed each block with a computed destructuring key crashed at runtime. I fixed the client AST transform so the key binds in scope.' },
-  { repo: 'prisma/orm', num: 29701, title: 'Copy Bytes values out of Node’s shared Buffer pool on deserialization', area: 'client',
-    did: 'Bytes columns were views into Node’s shared buffer, so one row could show another row’s data. Now each value gets its own buffer.' },
-  { repo: 'solidjs/solid', num: 2875, title: 'Emit @solidjs/web/storage types at the advertised path', area: 'types',
-    did: 'The package advertised a types path it never shipped, so TypeScript users got no types. I corrected the build output.' },
-  { repo: 'refined-github/refined-github', num: 9777, title: 'Support capitalized conventional-commit types', area: 'ui',
-    did: 'Commit labels like Fix or Feature lost their colour because matching was case-sensitive. Made it case-insensitive.' },
-  { repo: 'sveltejs/kit', num: 16329, title: 'Detect destructured route exports during type generation', area: 'types',
-    did: 'Routes exporting destructured consts were skipped by type generation. I taught the analyser to see them.' },
-  { repo: 'rjsf-team/react-jsonschema-form', num: 5150, title: 'Preserve empty string titles in oneOf/anyOf option lists', area: 'forms',
-    did: 'An intentional empty title was replaced by a fallback label, so option lists showed the wrong text.' },
-  { repo: 'nitrojs/nitro', num: 4422, title: 'Use SameSite=Lax for the skew protection cookie', area: 'vercel',
-    did: 'The skew-protection cookie was dropped on cross-site navigations, breaking deploys mid-session.' },
-  { repo: 'wxt-dev/wxt', num: 2486, title: 'Stop treating mustache-style tokens as named substitutions', area: 'i18n',
-    did: 'Templates like {{name}} were parsed as i18n substitutions and mangled. Now they pass through untouched.' },
-  { repo: 'wxt-dev/wxt', num: 2485, title: 'Use consola’s fancy reporter in the init demo', area: 'docs',
-    did: 'The onboarding demo did not match what new users actually see on first run.' },
-  { repo: 'supabase/supabase-js', num: 2537, title: 'Expose service error code on StorageApiError', area: 'storage',
-    did: 'Callers could not branch on storage failures without string-matching the message. Now the typed code is surfaced.' },
-  { repo: 'supabase/ssr', num: 258, title: 'Keep domain-scoped deletion in name-keyed cookie stores', area: 'auth',
-    did: 'Sign-out left a domain-scoped cookie behind, so sessions could survive logout in Next.js apps.' },
-  { repo: 'sugarlabs/musicblocks', num: 7731, title: 'Preserve numeric action names when importing Turtle Blocks projects', area: 'import',
-    did: 'Numeric action names were coerced on import, breaking classroom projects on load.' },
-  { repo: 'sugarlabs/musicblocks', num: 7727, title: 'Skip trailing Turtle Blocks metadata entries when loading .tb projects', area: 'import',
-    did: 'Trailing metadata in legacy .tb files was read as a block and failed the load.' },
+  { repo: 'sveltejs/svelte', num: 18521, group: 'web',
+    did: 'A keyed each block with a computed destructuring key crashed at runtime. I fixed how the compiler binds that key.' },
+  { repo: 'prisma/orm', num: 29701, group: 'data',
+    did: 'Bytes columns were views into a buffer Node shares, so one row could show another row’s data. Each value now gets its own copy.' },
+  { repo: 'directus/directus', num: 27880, group: 'data',
+    did: 'Removing one nested setting could be read as deleting the whole collection when a schema was applied. It is now treated as an edit.' },
+  { repo: 'prisma/orm', num: 30107, group: 'data',
+    did: 'Including a relation on a multi-column key matched only the first column and quietly returned the wrong rows. It now uses every column.' },
+  { repo: 'supabase/ssr', num: 258, group: 'data',
+    did: 'Sign-out left a domain-scoped cookie behind, so a session could survive logout.' },
+  { repo: 'supabase/supabase-js', num: 2537, group: 'data',
+    did: 'Storage errors only had a message to match on. They now carry the service’s error code.' },
+  { repo: 'solidjs/solid', num: 2875, group: 'web',
+    did: 'The package pointed to a types file it never shipped, so TypeScript users got no types. I corrected the build output.' },
+  { repo: 'sveltejs/kit', num: 16329, group: 'web',
+    did: 'Type generation skipped routes that export destructured constants. It now sees them.' },
+  { repo: 'nitrojs/nitro', num: 4422, group: 'web',
+    did: 'The cookie that pins a visitor to one Vercel deployment was dropped when they arrived from another site.' },
+  { repo: 'nitrojs/nitro', num: 4412, group: 'web',
+    did: 'Prerendered pages ending in a slash fell through to the server on Vercel. They are served as static files again.' },
+  { repo: 'refined-github/refined-github', num: 9777, group: 'web',
+    did: 'Commit labels like Fix or Feature lost their colour because matching was case-sensitive.' },
+  { repo: 'rjsf-team/react-jsonschema-form', num: 5150, group: 'web',
+    did: 'An intentionally empty option title was replaced by a fallback label.' },
+  { repo: 'wxt-dev/wxt', num: 2486, group: 'web',
+    did: 'Mustache-style tokens in translations were mistaken for named substitutions. They now pass through untouched.' },
+  { repo: 'the-virtual-brain/tvb-root', num: 851, group: 'science',
+    did: 'Bad mesh input crashed Python outright in the brain simulator’s distance code. It now raises a clear error.' },
+  { repo: 'pgRouting/osm2pgrouting', num: 336, group: 'science',
+    did: 'Forward travel time used the backward speed limit, so roads with two limits got the wrong cost.' },
+  { repo: 'arviz-devs/arviz-stats', num: 618, group: 'science',
+    did: 'Multimodal credible intervals came out too narrow because they stopped at bin centres. They now reach the bin edges.' },
+  { repo: 'sugarlabs/musicblocks', num: 7731, group: 'science',
+    did: 'Numeric action names were changed on import, which broke older classroom projects.' },
+  { repo: 'sugarlabs/musicblocks', num: 7727, group: 'science',
+    did: 'Trailing metadata in old project files was read as a block, so the file failed to load.' },
+  { repo: 'apache/beam', num: 42110, group: 'docs',
+    did: 'Added tested Python WithKeys examples and repaired stale links across the transform pages.' },
+  { repo: 'apache/beam', num: 42111, group: 'docs',
+    did: 'Added Python examples for side inputs and pipeline assertions, with a test.' },
+  { repo: 'wxt-dev/wxt', num: 2485, group: 'docs',
+    did: 'Made the onboarding demo match what new users see on first run.' },
+];
+
+const OSS_GROUPS = [
+  { id: "web", label: "Web frameworks and tools" },
+  { id: "data", label: "Data and sign-in" },
+  { id: "science", label: "Science, maps and education" },
+  { id: "docs", label: "Docs and examples" },
 ];
 
 const FOLDER_META = {
@@ -1697,6 +1729,7 @@ const FOLDER_META = {
   projects: { title: "Projects", count: PROJECTS.length + " items" },
   oss: { title: "Open Source", count: OSS.length + " merged PRs" },
   resume: { title: "Resume", count: "1 item" },
+  film: { title: "Film", count: "1 item" },
 };
 
 // Remember the chosen appearance, and honour the OS setting on a first visit.
@@ -1872,7 +1905,7 @@ class Component extends DCLogic {
 
   launcherGeom(vp) {
     const w = Math.min(340, vp.w - 32);
-    const h = Math.min(vp.phone ? 356 : 336, Math.max(200, vp.h - 116));
+    const h = Math.min(vp.phone ? 412 : 392, Math.max(200, vp.h - 116));
     return { w, h, x: Math.round((vp.w - w) / 2), y: Math.max(36, Math.round((vp.h - h) / 2) - 18) };
   }
 
@@ -2505,25 +2538,12 @@ class Component extends DCLogic {
     const atRoot = s.folder === null;
     const meta = atRoot ? { title: "Workspace", count: FOLDERS.length + " items" } : (FOLDER_META[s.folder] || FOLDER_META.projects);
 
-    const ossRows = OSS.map((o, i) => ({
-        ...o,
-        url: "https://github.com/" + o.repo + "/pull/" + o.num,
-        num: "#" + o.num,
-        stars: (REPO_META[o.repo] || {}).stars || "",
-        what: (REPO_META[o.repo] || {}).what || "",
-        rowStyle: {
-          display: "grid",
-          // 190px clipped "rjsf-team/react-jsonschema-form" and "refined-github/refined-github"
-          gridTemplateColumns: "minmax(0,1fr) auto",
-          alignItems: "baseline",
-          columnGap: 12,
-          rowGap: 5,
-          borderTop: i === 0 ? "0" : "1px solid var(--hair)",
-          padding: i === 0 ? "0 0 12px" : "12px 0",
-          color: "var(--ink)",
-        },
-      }));
-    const featuredPrs = new Set(["#18521", "#29701", "#258"]);
+    const ossRows = OSS.map((o) => ({
+      ...o,
+      url: "https://github.com/" + o.repo + "/pull/" + o.num,
+      num: "#" + o.num,
+    }));
+    const featuredPrs = new Set(["#18521", "#29701", "#27880"]);
 
     const hasOpenWin = Object.keys(s.windows).some((id) => s.windows[id].open && !s.windows[id].minimized);
     return {
@@ -2576,6 +2596,8 @@ class Component extends DCLogic {
       liveCount: PROJECTS.filter((p) => p.live).length,
       projectCount: PROJECTS.length,
       showOss: () => this.showFolder("oss"),
+      showFilm: () => this.showFolder("film"),
+      rootFolders: folders.filter((f) => f.label !== "Film"),
       windows, dock, folders, atRoot, notRoot: !atRoot,
       splitStyle: {
         display: "grid",
@@ -2630,10 +2652,12 @@ class Component extends DCLogic {
       resumePdf: RESUME_PDF,
       // Hide the built-in PDF toolbar/sidebar so the embed reads as part of the window
       folderIsOss: s.folder === "oss",
+      folderIsFilm: s.folder === "film",
       ossCount: OSS.length,
       ossRepoCount: new Set(OSS.map((o) => o.repo)).size,
       featuredOss: ossRows.filter((o) => featuredPrs.has(o.num)),
       remainingOss: ossRows.filter((o) => !featuredPrs.has(o.num)),
+      ossGroups: OSS_GROUPS.map((g) => ({ ...g, items: ossRows.filter((o) => o.group === g.id && !featuredPrs.has(o.num)) })),
       hasGallery: GALLERY.length > 0,
       hasEducation: EDUCATION.length > 0,
       hasExperience: EXPERIENCE.length > 0,
@@ -2645,20 +2669,6 @@ class Component extends DCLogic {
         names: g.tools.map(([name]) => name).join(", "),
         tools: g.tools.map(([name, slug]) => ({ name, icon: slug ? ICON(slug) : null })),
       })),
-      // Resume view: one row per upstream repo, PRs collapsed together.
-      ossGroups: (() => {
-        const order = [];
-        const by = {};
-        OSS.forEach((o) => {
-          if (!by[o.repo]) { by[o.repo] = []; order.push(o.repo); }
-          by[o.repo].push(o);
-        });
-        return order.map((repo) => ({
-          repo,
-          prs: by[repo].map((o) => "#" + o.num).join(" · "),
-          note: by[repo].map((o) => o.title).join(". ") + ".",
-        }));
-      })(),
       cvProjects: PROJECTS.map((p) => ({
         ...p,
         hasBullets: !!(p.bullets && p.bullets.length),
@@ -2666,6 +2676,9 @@ class Component extends DCLogic {
       })),
       projects: PROJECTS.map((p, i) => ({
         ...p,
+        alt: p.name === "AquaVision" ? "The same underwater photo before and after restoration" : p.name + " home screen",
+        liveLabel: "Open " + p.name + " live",
+        codeLabel: p.name + " code on GitHub",
         rowStyle: {
           display: "grid",
           gridTemplateColumns: phone ? "1fr" : "minmax(0,1fr) auto",
@@ -2680,7 +2693,7 @@ class Component extends DCLogic {
       coachItems: [
         { id: "about",   label: "About Me",   note: " — who I am, in one screen." },
         { id: "skills",  label: "Background", note: " — education, open source, the stack I use." },
-        { id: "work",    label: "Workspace",  note: " — projects, merged patches and my resume." },
+        { id: "work",    label: "Workspace",  note: " — projects, merged patches, a short film and my resume." },
         { id: "images",  label: "Photos",     note: " — travel shots and a guitar clip." },
         { id: "github",  label: "GitHub",     note: " — the code behind all of it." },
         { id: "linkedin",label: "LinkedIn",   note: " — the formal version." },

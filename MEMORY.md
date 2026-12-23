@@ -8,3 +8,9 @@
 - Use Geist for interface text, Newsreader for quotations, and the existing Grand Hotel wordmark. Increase small reading text and control sizes.
 - Use four short, source-linked quotations from Oogway, Luffy, Sun Tzu and Alexander, as requested. Keep pause and next controls; avoid unsupported internet attributions and decorative quote clutter.
 - The user superseded `Thribhuvan (2).pdf` with `Thribhuvan (3).pdf`. Use the exact latest PDF and generate its on-site preview. Match the displayed resume headline and Hyderabad location, with openness to Bengaluru, to the latest document. The degree result and current internship are unchanged.
+
+## 2026-12-23
+
+- Projects are one per row, each with a current 16:9 capture. TrustGrade replaced TabMind so every listed project is live.
+- Say "pull requests merged", not "fixes": three of the 21 are docs or examples. Private employer repositories are not counted.
+- The film in `assets/film` loads only when played. It was made with Cinetic v3 guidance; its source is kept outside this repository.

@@ -1,4 +1,4 @@
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
@@ -189,4 +189,22 @@ test('typing skadoosh on the desktop shows the Po toast, but not inside a text f
   assert.equal(app.renderVals().toastOpen, true);
   timers.get('t2800')();
   assert.equal(app.renderVals().toastOpen, false);
+});
+
+test('every contribution appears once across the featured list and the groups', () => {
+  const vals = setup().app.renderVals();
+  const shown = [...vals.featuredOss, ...vals.ossGroups.flatMap((g) => g.items)].map((x) => x.url);
+  assert.equal(shown.length, vals.ossCount); assert.equal(new Set(shown).size, vals.ossCount);
+  assert.equal(vals.ossCount, 21); assert.equal(vals.ossRepoCount, 16);
+  assert.ok(html.includes(`content="Software engineering intern at Rhino Stream Technologies. ${vals.ossCount} pull requests`));
+});
+test('every project is live and its screenshot exists', () => {
+  const vals = setup().app.renderVals();
+  assert.equal(vals.liveCount, vals.projectCount);
+  for (const p of vals.projects) assert.ok(existsSync(p.image), p.image);
+});
+test('the film opens from the launcher and from a shared link', () => {
+  const { app, window } = setup(); app.renderVals().showFilm();
+  assert.equal(app.state.folder, 'film'); assert.equal(window.location.hash, '#film');
+  assert.equal(app.renderVals().rootFolders.length, 4);
 });
