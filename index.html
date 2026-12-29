@@ -40,7 +40,7 @@
     --sheet:rgba(255,255,255,0.78); --chip:rgba(0,0,0,0.05); --btn-face:rgba(255,255,255,0.92); --btn-face-hover:#ffffff; --btn-line:rgba(0,0,0,0.12);
     --accent:#007AFF; --accent-soft:rgba(0,122,255,0.12); --accent-solid:#0063D1;
     --shadow:0 34px 88px rgba(0,0,0,0.18), 0 12px 30px rgba(0,0,0,0.10), 0 1px 0 rgba(255,255,255,0.95) inset, 0 0 0 1px rgba(0,0,0,0.05) inset;
-    --dock:rgba(255,255,255,0.42); --dock-line:rgba(255,255,255,0.75);
+    --dock:rgba(250,248,245,0.80); --dock-line:rgba(255,255,255,0.75);
     --menubar:rgba(255,255,255,0.34); --menubar-ink:rgba(0,0,0,0.85);
     --chrome:linear-gradient(177deg,#9a9083 2%,#6b6155 18%,#332d26 42%,#7d7264 56%,#413a31 76%,#241f1a 100%);
     --chrome-glow:drop-shadow(0 18px 30px rgba(58,44,26,0.20)) drop-shadow(0 1px 0 rgba(255,255,255,0.75));
@@ -54,7 +54,7 @@
     --sheet:rgba(30,30,30,0.78); --chip:rgba(255,255,255,0.08); --btn-face:rgba(255,255,255,0.14); --btn-face-hover:rgba(255,255,255,0.22); --btn-line:rgba(255,255,255,0.16);
     --accent:#0A84FF; --accent-soft:rgba(10,132,255,0.18); --accent-solid:#0B5FCC;
     --shadow:0 34px 88px rgba(0,0,0,0.62), 0 12px 30px rgba(0,0,0,0.40), 0 1px 0 rgba(255,255,255,0.10) inset, 0 0 0 1px rgba(0,0,0,0.40) inset;
-    --dock:rgba(58,58,58,0.52); --dock-line:rgba(255,255,255,0.14);
+    --dock:rgba(44,44,46,0.80); --dock-line:rgba(255,255,255,0.14);
     --menubar:rgba(28,28,28,0.44); --menubar-ink:rgba(255,255,255,0.85);
     --chrome:linear-gradient(177deg,#ffffff 3%,#d8d8dc 22%,#8e8e93 44%,#ffffff 58%,#b8b8bd 74%,#636366 100%);
     --chrome-glow:drop-shadow(0 22px 36px rgba(0,0,0,0.55)) drop-shadow(0 1px 0 rgba(255,255,255,0.28));
@@ -89,7 +89,6 @@
   /* —— Responsive OS shell (Miller-style) —— */
   .os-root { --dock-h: 76px; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); }
   .os-hero { padding: clamp(24px, 4vh, 48px) clamp(20px, 5vw, 132px) clamp(400px, 62vh, 620px); }
-  .os-hero-title { font-size: min(19cqw, 30vh, 258px); }
   /* Subtle dot grid over the wallpaper */
   .os-dotgrid {
     position: absolute;
@@ -109,8 +108,8 @@
     left: 50%;
     bottom: 0;
     z-index: 3;
-    height: min(52vh, 490px);
-    width: min(52vh, 490px);
+    height: min(48vh, 450px);
+    width: min(48vh, 450px);
     max-width: 84vw;
     transform: translateX(-50%);
     pointer-events: none;
@@ -245,7 +244,7 @@
   .os-dock-shell {
     max-width: min(100%, 920px);
     overflow: visible;
-    padding: 14px 12px 8px;
+    padding: 9px 12px 10px;
     align-items: flex-end;
   }
   .os-dock-item {
@@ -256,16 +255,16 @@
     will-change: transform;
   }
   .os-dock-btn {
-    width: 56px;
-    height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 60px;
     overflow: visible;
     cursor: pointer;
   }
-  .os-dock-icon {
-    width: 52px;
-    height: 52px;
-    flex: 0 0 auto;
-  }
+  .os-dock-icon { flex: 0 0 auto; }
+  .os-dock-label { color: var(--ink); font-size: 11.5px; font-weight: 540; line-height: 1; white-space: nowrap; }
   .os-dock-icon svg {
     display: block;
     position: relative;
@@ -286,28 +285,27 @@
   }
   /* Photo column is pinned: the intro text scrolls past it, so the portrait is
      visible the moment the window opens and stays there. */
-  .os-projects-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; max-width: 760px; margin: 0 auto; }
+  .os-projects-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; max-width: min(760px, max(440px, calc((100dvh - 378px) * 16 / 9))); margin: 0 auto; }
   .os-proj { overflow: hidden; border: 1px solid var(--hair); border-radius: 14px; background: var(--glass); }
   .os-proj-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--hair); background: var(--chip); }
-  .os-proj-body { display: grid; gap: 8px; padding: 20px 22px 22px; }
-  .os-proj-body h3 { margin: 0; color: var(--ink); font-size: 22px; font-weight: 680; line-height: 1.2; letter-spacing: -0.02em; }
+  .os-proj-body { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 18px 16px; }
+  .os-proj-body h3 { margin: 0; color: var(--ink); font-size: 20px; font-weight: 680; line-height: 1.2; letter-spacing: -0.02em; }
   .os-proj-body p { margin: 0; max-width: 64ch; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
-  .os-proj-body .os-proj-sum { color: var(--ink); font-size: 16px; font-weight: 560; line-height: 1.45; }
-  .os-proj-body .os-proj-stack { font-size: 13px; }
-  .os-proj-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .os-proj-body .os-proj-sum { margin-top: 3px; line-height: 1.45; text-wrap: pretty; }
+  .os-proj-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 0 0 auto; }
   .os-proj-note { color: var(--ink-soft); font-size: 13px; padding-left: 4px; }
-  .os-oss { display: grid; gap: 26px; max-width: 760px; margin: 0 auto; }
+  .os-oss { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; }
   .os-oss h3 { margin: 0; color: var(--ink); font-size: clamp(22px,3.2vw,28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
   .os-oss header p { margin: 10px 0 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
   .os-oss h4 { margin: 0 0 4px; color: var(--ink); font-size: 15px; font-weight: 660; }
-  .os-pr-top { display: grid; gap: 10px; }
+  .os-oss-more { display: grid; gap: 26px; }
+  .os-oss-toggle { justify-self: start; cursor: pointer; }
   .os-pr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--hair); color: var(--ink); }
   .os-pr strong { font-size: 14px; font-weight: 640; overflow-wrap: anywhere; }
   .os-pr-num { color: var(--ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
   .os-pr-did { grid-column: 1 / -1; max-width: 68ch; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
   .os-pr:hover strong { color: var(--accent); }
   .os-pr:focus-visible, .os-film-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-  .os-pr.is-top { padding: 16px 18px; border: 1px solid var(--hair); border-radius: 12px; background: var(--glass); }
   .os-pr.is-top strong { font-size: 16px; }
   .os-film { max-width: 860px; margin: 0 auto; }
   .os-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #f0ece4; }
@@ -327,20 +325,6 @@
   .os-folder-label { margin-top: 0; max-width: 136px; text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.3; transition: color 150ms ease; }
   .os-folder-tile:hover .os-folder-label { filter: brightness(1.08); }
   .os-folder-tile:active .os-folder-icon { transform: scale(0.96); }
-  /* Education & Experience (Skills & Exp window) */
-  .os-skills-split { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: stretch; }
-  .os-card { border: 1px solid var(--hair); border-radius: 14px; background: var(--glass); padding: 16px; }
-  .os-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); color: var(--accent); }
-  .os-card-head h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
-  .os-card-empty { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.55; }
-  .os-entry { padding: 2px 0 0; }
-  .os-entry + .os-entry { border-top: 1px solid var(--hair); padding-top: 14px; }
-  .os-entry-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .os-entry-top strong { color: var(--ink); font-size: 14px; font-weight: 660; line-height: 1.3; letter-spacing: -0.01em; }
-  .os-entry-when { flex: 0 0 auto; color: var(--ink-soft); font-family: 'Geist Mono', monospace; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
-  .os-entry-org { margin: 3px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 500; }
-  .os-entry-list { margin: 9px 0 0; padding-left: 15px; display: grid; gap: 5px; }
-  .os-entry-list li { color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
   .os-gallery-tile { cursor: zoom-in; transition: transform 180ms cubic-bezier(0.22,1,0.36,1), box-shadow 180ms ease; }
   .os-gallery-tile:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(10,26,48,0.20); }
   .os-gallery-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -467,13 +451,6 @@
     display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px;
     border: 1px solid var(--hair); background: var(--chip); color: var(--ink-faint);
   }
-  .os-skill-chip {
-    display: inline-flex; min-height: 32px; align-items: center; gap: 6px;
-    border: 1px solid var(--hair); border-radius: 999px; background: var(--chip);
-    color: var(--ink); padding: 5px 13px 5px 9px; font-size: 12.5px; font-weight: 520;
-  }
-  .os-skill-chip img { width: 14px; height: 14px; object-fit: contain; flex: 0 0 14px; }
-
   @media (max-width: 1023px) {
     .os-root { --dock-h: 70px; }
     .os-hero { padding: 64px 28px 120px; }
@@ -503,10 +480,6 @@
     .os-gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   }
 
-  @media (max-width: 899px) {
-    /* Education / Experience must stack — side-by-side collides below ~900px */
-    .os-skills-split { grid-template-columns: minmax(0,1fr); }
-  }
   @media (max-width: 699px) {
     .os-root { --dock-h: 64px; }
     .os-hero { padding: 48px 18px clamp(300px, 44vh, 400px); }
@@ -515,8 +488,6 @@
     .os-cv-skillrow { grid-template-columns: minmax(0,1fr); gap: 2px; }
     .os-cv-item-top { flex-direction: column; align-items: flex-start; gap: 4px; }
     .os-cv-item { padding-left: 11px; }
-    .os-entry-top { flex-direction: column; align-items: flex-start; gap: 3px; }
-    .os-card { padding: 14px; }
     .os-gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
     .os-hero-title { font-size: min(18vw, 16vh, 92px) !important; }
     .os-hero-sub { font-size: 13.5px !important; max-width: 34ch !important; }
@@ -575,7 +546,7 @@
     .os-dock-nav { bottom: max(4px, var(--safe-b)); }
     .os-dock-shell {
       gap: 3px !important;
-      padding: 6px 8px !important;
+      padding: 7px 8px 9px !important;
       border-radius: 20px !important;
       max-width: calc(100vw - 16px);
       overflow-x: auto;
@@ -584,11 +555,12 @@
       scrollbar-width: none;
     }
     .os-dock-shell::-webkit-scrollbar { display: none; }
-    .os-dock-btn { width: 44px; height: 44px; }
-    .os-dock-icon { width: 40px !important; height: 40px !important; border-radius: 11px !important; }
+    .os-dock-btn { width: 52px; gap: 4px; }
+    .os-dock-label { font-size: 11px; }
     .os-dock-icon svg { width: 22px !important; height: 22px !important; }
     .os-projects-grid { gap: 18px; }
-    .os-proj-body { padding: 16px; }
+    .os-projects-grid { max-width: none; }
+    .os-proj-body { flex-direction: column; align-items: flex-start; padding: 14px 16px 16px; }
     .os-oss-row { grid-template-columns: 1fr 16px; gap: 10px; }
     .os-oss-row > span:first-child { grid-column: 1 / -1; }
     .os-oss-finder-row { grid-template-columns: 30px minmax(0,1fr) 14px; gap: 10px; }
@@ -617,23 +589,40 @@
   }
 
   @media (max-width: 380px) {
-    .os-dock-btn { width: 40px; height: 40px; }
-    .os-dock-icon { width: 36px !important; height: 36px !important; }
+    .os-dock-btn { width: 48px; }
+    .os-dock-sep { margin: 0 1px; }
     .os-hero-title { font-size: min(17vw, 78px) !important; }
+  }
+
+  @media (max-width: 345px) {
+    .os-dock-btn { width: 44px; }
+    .os-dock-label { font-size: 10.5px; }
+    .os-hero-logos a { font-size: 10.5px !important; }
+    .os-hero-count { font-size: 14px !important; }
+    .os-dock-shell { gap: 2px !important; }
   }
 
   @media (pointer: coarse) {
     button, a { -webkit-tap-highlight-color: transparent; }
   }
 
-  .os-hero-role { margin: 0; color: var(--ink); font-size: clamp(15px, 2vw, 19px); font-weight: 600; text-align: center; }
-  .os-hero-intro { margin: 0; max-width: 44ch; color: var(--ink-soft); font-size: 15px; line-height: 1.6; text-align: center; }
-  .os-hero-availability { margin: 0; color: var(--ink-soft); font-size: 13px; text-align: center; }
+  .os-hero-role { margin: 0; color: var(--ink); font-size: clamp(15px, 2vw, 19px); font-weight: 600; text-align: center; text-wrap: balance; }
+  .os-hero-work { display: grid; justify-items: center; gap: 10px; pointer-events: auto; }
+  .os-hero-count { min-height: 32px; border: 0; padding: 0 6px; background: transparent; color: var(--ink-soft); font-size: 16px; text-decoration: underline; text-decoration-color: var(--ink-faint); text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer; }
+  .os-hero-count strong { font-weight: inherit; }
+  .os-hero-count:hover { color: var(--ink); }
+  .os-hero-logos { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .os-hero-logos a { display: grid; justify-items: center; gap: 7px; min-width: 76px; padding: 8px 6px; border-radius: 12px; color: var(--ink); font-size: 12.5px; font-weight: 540; line-height: 1; white-space: nowrap; }
+  .os-hero-logos a:hover { background: var(--chip); color: var(--ink); }
+  .os-hero-logos img { display: block; width: 26px; height: 26px; object-fit: contain; }
+  [data-os-theme="dark"] .os-hero-logos img.is-dark-mark { filter: invert(1) brightness(1.6); }
+  .os-hero-count:focus-visible, .os-hero-logos a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+  .os-root[data-has-win="1"] .os-hero-work { visibility: hidden; }
   .os-primary-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; pointer-events: auto; margin-top: 4px; }
   .os-primary-nav button { cursor: pointer; }
   .os-root[data-has-win="1"] .os-primary-nav { visibility: hidden; }
-  .os-hero { padding: 24px 24px calc(min(52vh, 490px) + 32px); }
-  .os-hero-title { font-size: min(15cqw, 18vh, 180px); }
+  .os-hero { padding: 20px 24px calc(min(48vh, 450px) + 24px); }
+  .os-hero-title { font-size: min(14.5vw, 18vh, 180px); }
   .os-gallery-tile { display: block; width: 100%; padding: 0; text-align: left; font: inherit; }
   .os-dock-btn:focus-visible, .os-chip-btn:focus-visible, .os-folder-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   @media (max-width: 699px) {
@@ -643,7 +632,7 @@
     .os-primary-nav { display: grid; grid-template-columns: repeat(2, 1fr); width: min(340px, 100%); gap: 9px; }
     .os-primary-nav .os-chip-btn { justify-content: center; }
     .os-chrome-email { display: none !important; }
-    .os-hero-subject { height: min(29vh, 230px); width: min(29vh, 230px); }
+    .os-hero-subject { height: min(40vh, 340px); width: min(40vh, 340px); }
     /* Real-size dots with a 40px invisible hit area each, instead of big haloed discs. */
     .os-traffic-row { gap: 22px; padding-left: 6px; }
     .os-traffic { width: 14px; height: 14px; flex: 0 0 14px; }
@@ -659,60 +648,7 @@
     .os-hero > div { gap: 8px !important; }
     .os-hero-subject { display: none; }
   }
-  /* First-visit guide. Shown once, then never again. */
-  .os-coach {
-    position: fixed;
-    inset: 0;
-    z-index: 8000;
-    display: grid;
-    place-items: center;
-    padding: clamp(16px, 4vw, 48px);
-    background: rgba(10, 12, 16, 0.52);
-    -webkit-backdrop-filter: blur(10px) saturate(120%);
-    backdrop-filter: blur(10px) saturate(120%);
-    animation: lb-in 200ms ease both;
-  }
-  .os-coach-card {
-    width: min(430px, 100%);
-    max-height: 100%;
-    overflow: auto;
-    border: 1px solid var(--glass-line);
-    border-radius: 20px;
-    background: var(--glass-2);
-    box-shadow: var(--shadow);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    backdrop-filter: blur(40px) saturate(180%);
-    padding: 22px;
-    animation: lb-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .os-coach-eyebrow { margin: 0 0 8px; color: var(--ink-faint); font-family: 'Geist Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; }
-  .os-coach-title { margin: 0; color: var(--ink); font-size: 21px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
-  .os-coach-body { margin: 9px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
-  .os-coach-list { display: grid; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
-  .os-coach-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 11px; }
-  .os-coach-icon { display: grid; place-items: center; width: 28px; height: 28px; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-  .os-coach-icon img { width: 100%; height: 100%; object-fit: cover; }
-  .os-coach-mark { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; }
-  .os-coach-text { color: var(--ink-soft); font-size: 12.5px; line-height: 1.45; }
-  .os-coach-text strong { color: var(--ink); font-weight: 650; }
-  .os-coach-btn {
-    width: 100%;
-    margin-top: 18px;
-    min-height: 44px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--accent-solid);
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 640;
-    cursor: pointer;
-    transition: filter 140ms ease;
-  }
-  .os-coach-btn:hover { filter: brightness(1.07); }
   .os-hero-title { text-shadow: none !important; filter: none !important; }
-  .os-resume-shortcut { z-index: 100; top: max(12px, var(--safe-t)); left: max(66px, var(--safe-l)); }
-  @media (max-width: 699px) { .os-resume-shortcut { left: max(16px, var(--safe-l)); } }
-  .os-root[data-has-win="1"] .os-resume-shortcut { visibility: hidden; }
   .os-sidebar button { min-height: 36px !important; }
   .os-btn-ghost, .os-btn-solid { min-height: 44px; font-size: 14px; }
   .os-folder-label { font-size: 14px; }
@@ -720,9 +656,8 @@
   .os-resume-preview img { display: block; width: 100%; height: auto; }
   @media (max-width: 699px) {
     .os-root { overflow-y: auto !important; }
-    .os-hero { position: relative !important; inset: auto !important; padding: 84px 18px calc(min(29vh, 230px) + 96px); align-content: start !important; }
+    .os-hero { position: relative !important; inset: auto !important; padding: clamp(60px, 10vh, 92px) 14px calc(min(40vh, 340px) + 8px); align-content: start !important; }
   }
-  @media (prefers-reduced-motion: reduce) { .os-coach, .os-coach-card { animation: none; } }
 
   /* —— Quotes: top-right corner, one at a time, no controls ——
      The hairline fills over the reading time; when it completes the next quote fades in.
@@ -771,18 +706,62 @@
     .os-quote blockquote { font-size: 17px; min-height: 2.64em; }
     .os-hero { padding-bottom: calc(min(40vh, 400px) + 24px); }
     .os-root .os-hero-subject { height: min(40vh, 400px); width: min(40vh, 400px); }
-    .os-hero-title { font-size: min(15cqw, 14vh, 150px) !important; }
+    .os-hero-title { font-size: min(14.5vw, 14vh, 150px) !important; }
     .os-hero > div { gap: 12px !important; }
   }
   @media (max-width: 699px) {
-    .os-quote { position: relative; top: auto; right: auto; width: 100%; max-width: 380px; min-width: 0; margin: 8px auto 0; padding: 14px 16px 12px; border-radius: 18px; }
-    .os-quote-mark { display: none; }
-    .os-quote blockquote { min-height: 0; font-size: 17px; }
+    .os-quote { display: none; }
+    .os-hero > div { gap: clamp(8px, 2vh, 18px) !important; }
+    .os-hero-count { min-height: 44px; }
+    .os-hero-work { gap: 4px; }
+    .os-hero-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; width: 100%; }
+    .os-hero-logos a { min-width: 0; padding: 8px 0; font-size: 12px; }
   }
   @media (max-height: 620px) and (min-width: 700px) {
     .os-quote { width: 250px; padding: 12px 15px; }
     .os-quote-mark { display: none; }
     .os-quote blockquote { font-size: 16px; min-height: 0; }
+  }
+  /* Laptops and desktops: merged work sits top-left and mirrors the quote top-right,
+     so the middle keeps only the name, the role, two buttons and the portrait. */
+  @media (min-width: 1181px) and (min-height: 501px) {
+    .os-hero { padding: 24px 24px calc(min(54vh, 500px) + 16px); }
+    .os-hero > div { gap: clamp(10px, 1.8vh, 18px) !important; }
+    .os-hero-title { font-size: min(18vh, 170px, calc((100vw - 730px) / 3.7)) !important; }
+    .os-hero-role { max-width: calc(100vw - 720px); text-wrap: balance; }
+    .os-hero-subject { display: block; height: min(54vh, 500px); width: min(54vh, 500px); }
+    .os-quote, .os-hero-work { width: 320px; }
+    .os-hero-work {
+      position: absolute; z-index: 40; top: max(14px, var(--safe-t)); left: max(14px, var(--safe-l));
+      justify-items: stretch; gap: 16px; padding: 18px 18px 14px;
+      border: 1px solid var(--glass-line); border-radius: 20px; background: var(--glass); box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%);
+    }
+    .os-hero-count { display: grid; gap: 4px; padding: 0; font-size: 14px; text-align: left; text-decoration: none; }
+    .os-hero-count strong { color: var(--ink); font-size: 24px; font-weight: 680; line-height: 1.1; letter-spacing: -0.03em; }
+    .os-hero-count:hover strong { color: var(--accent); }
+    .os-hero-logos { justify-content: space-between; gap: 0; }
+    .os-hero-logos a { min-width: 0; padding: 6px 0; font-size: 11.5px; }
+    .os-hero-logos a:hover { background: transparent; color: var(--accent); }
+    .os-chrome-theme { left: auto; right: max(14px, var(--safe-r)); top: auto; bottom: max(14px, var(--safe-b)); }
+    .os-root[data-has-win="1"] .os-chrome-theme { top: auto; bottom: max(14px, var(--safe-b)); }
+  }
+  /* Short tablets and small laptops: the quote gives way to the name and the work. */
+  @media (min-width: 700px) and (max-width: 1180px) and (max-height: 820px) {
+    .os-quote { display: none; }
+    .os-hero { padding: 20px 24px calc(min(38vh, 300px) + 12px); }
+    .os-root .os-hero-subject { height: min(38vh, 300px); width: min(38vh, 300px); }
+    .os-hero-title { font-size: min(13vh, 100px) !important; }
+    .os-hero > div { gap: 9px !important; }
+  }
+  /* Phones held sideways: name, work and buttons only, clear of the dock. */
+  @media (max-height: 500px) {
+    .os-quote { display: none; }
+    .os-hero { padding: 10px 18px 100px !important; }
+    .os-hero > div { gap: 6px !important; }
+    .os-hero-work { gap: 2px; }
+    .os-hero-title { font-size: min(15vw, 17vh, 64px) !important; }
+    .os-chrome-theme, .os-root[data-has-win="1"] .os-chrome-theme { top: max(10px, var(--safe-t)); right: max(10px, var(--safe-r)); bottom: auto; left: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     .os-quote-body { animation: none !important; }
@@ -815,13 +794,13 @@
 
   /* —— Window morph —— */
   .os-win-shell { transition: box-shadow 220ms ease; }
+  /* Focus lands here from code when a window opens; the window itself is the cue. */
+  .os-win-shell:focus { outline: none; }
   .os-win-frame.is-morphing .os-win-shell { box-shadow: none !important; }
 
   /* Hero copy steps back while a window is open, so nothing reads through the glass. */
-  .os-hero-role, .os-hero-intro, .os-hero-availability { transition: opacity 220ms ease; }
-  .os-root[data-has-win="1"] .os-hero-role,
-  .os-root[data-has-win="1"] .os-hero-intro,
-  .os-root[data-has-win="1"] .os-hero-availability { opacity: 0; }
+  .os-hero-role { transition: opacity 220ms ease; }
+  .os-root[data-has-win="1"] .os-hero-role { opacity: 0; }
   .os-hero-title { transition: opacity 260ms ease; }
   .os-root[data-has-win="1"] .os-hero-title { opacity: 0.1; }
 
@@ -842,7 +821,7 @@
   .os-btn-ghost.is-icon { width: 38px; padding: 0; justify-content: center; }
   .os-ab-lead { margin: 0; max-width: 62ch; color: var(--ink); font-size: 16px; line-height: 1.65; letter-spacing: -0.005em; text-wrap: pretty; }
   .os-ab-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 0; border-block: 1px solid var(--hair); }
-  .os-ab-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 14px 16px; }
+  .os-ab-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 14px 16px; }
   .os-ab-stats > div + div { border-left: 1px solid var(--hair); }
   .os-ab-stats dt { color: var(--ink-soft); font-size: 12.5px; font-weight: 500; }
   .os-ab-stats dd { margin: 0; color: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -895,10 +874,24 @@
   <canvas aria-hidden="true" class="os-petals"></canvas>
 
   <main><section data-screen-label="Desktop hero" class="os-hero" style="position:absolute;z-index:2;inset:0;display:grid;align-content:center;justify-content:stretch;justify-items:stretch;pointer-events:none">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;container-type:inline-size">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%">
       <h1 data-wm="true" class="os-hero-title" style="display:block;width:100%;margin:0;font-family:'Grand Hotel',cursive;text-align:center;font-weight:400;letter-spacing:0.006em;line-height:1;color:var(--wordmark);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 28%,rgba(0,0,0,0.55) 36%,rgba(0,0,0,0.18) 43%,transparent 50%);mask-image:linear-gradient(90deg,#000 0%,#000 28%,rgba(0,0,0,0.55) 36%,rgba(0,0,0,0.18) 43%,transparent 50%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:wm-draw 1.9s cubic-bezier(0.32,0.02,0.18,1) 0.4s both">Thribhuvan</h1>
       <p class="os-hero-role">Software Engineering Intern at Rhino Stream Technologies</p>
-      <p class="os-hero-intro">{{ ossCount }} pull requests merged across {{ ossRepoCount }} open-source projects, including Svelte, Prisma, Directus and Apache Beam.<br>{{ projectCount }} products of my own, all live.</p>
+      <div class="os-hero-work">
+        <button type="button" class="os-hero-count" onClick="{{ showOss }}"><strong>{{ ossCount }} merged PRs</strong> <span>in {{ ossRepoCount }} open-source projects</span></button>
+        <ul class="os-hero-logos">
+          <sc-for list="{{ heroOss }}" as="h" hint-placeholder-count="5">
+            <li><a href="{{ h.url }}" target="_blank" rel="noreferrer" title="{{ h.did }}">
+              <img src="{{ h.logo }}" alt="" width="26" height="26" class="{{ h.cls }}">
+              <span>{{ h.name }}</span>
+            </a></li>
+          </sc-for>
+        </ul>
+      </div>
+      <div class="os-primary-nav">
+        <button type="button" class="os-chip-btn is-primary" onClick="{{ showProjects }}">Projects</button>
+        <button type="button" class="os-chip-btn" onClick="{{ showResume }}">Resume</button>
+      </div>
       <aside class="os-quote" aria-label="Quotes I keep near. Focus or tap to pause." tabindex="0">
         <div class="os-quote-body {{ quoteAnimClass }}" aria-live="off">
           <svg class="os-quote-mark" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path fill="currentColor" d="M0 20V12.2C0 5.6 3.2 1.5 9.6 0l1.3 2.6C7.6 3.8 6 6 5.8 9.4H10.6V20H0Zm15.2 0V12.2C15.2 5.6 18.4 1.5 24.8 0l1.2 2.6c-3.3 1.2-4.9 3.4-5.1 6.8h4.8V20H15.2Z"/></svg>
@@ -926,14 +919,6 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
     </sc-if>
   </button>
-
-  <div class="os-resume-shortcut" style="position:absolute;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <a href="{{ resumePdf }}" target="_blank" rel="noreferrer" class="os-chip-btn is-primary">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v6h6"></path></svg>
-      Resume
-    </a>
-  </div>
-
 
   <sc-for list="{{ windows }}" as="win" key="{{ win.id }}" hint-placeholder-count="0">
   <div class="os-win-frame" data-window-id="{{ win.id }}" style="{{ win.frame }}">
@@ -1011,12 +996,12 @@
                 <div class="os-projects-grid">
                   <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
                     <article class="os-proj">
-                      <img class="os-proj-shot" src="{{ p.image }}" alt="{{ p.alt }}" width="1440" height="810" loading="lazy" decoding="async">
+                      <img class="os-proj-shot" src="{{ p.image }}" alt="{{ p.alt }}" width="1520" height="855" loading="lazy" decoding="async">
                       <div class="os-proj-body">
-                        <h3>{{ p.name }}</h3>
-                        <p class="os-proj-sum">{{ p.summary }}</p>
-                        <p>{{ p.detail }}</p>
-                        <p class="os-proj-stack">{{ p.stack }}</p>
+                        <div>
+                          <h3>{{ p.name }}</h3>
+                          <p class="os-proj-sum">{{ p.summary }}</p>
+                        </div>
                         <div class="os-proj-links">
                           <a href="{{ p.live }}" target="_blank" rel="noreferrer" class="os-btn-solid" aria-label="{{ p.liveLabel }}">Open live</a>
                           <sc-if value="{{ p.repo }}" hint-placeholder-val="{{ true }}">
@@ -1061,7 +1046,7 @@
                     </div>
                   </header>
 
-                  <p class="os-ab-lead">At Rhino Stream I turn game-streaming telemetry into answers: why a WebRTC session dropped, where latency and jitter spiked. Outside work I ship my own products, like Tray and TrustGrade, and send fixes upstream when I find a bug in an open-source tool.</p>
+                  <p class="os-ab-lead">At Rhino Stream I find out why game-streaming sessions drop or lag. Outside work I ship my own products and fix bugs in the open-source tools I use.</p>
 
                   <dl class="os-ab-stats">
                     <div><dt>Merged upstream PRs</dt><dd>{{ ossCount }}</dd></div>
@@ -1074,11 +1059,11 @@
                     <ol class="os-ab-timeline">
                       <li>
                         <span class="os-ab-when">Oct 2026 – now</span>
-                        <div><strong>Software Engineering Intern, Rhino Stream Technologies</strong><p>Investigating connectivity and performance across ~410K CockroachDB telemetry records, and building a restartable 200-session enrichment pipeline with concurrency-safe job claims.</p></div>
+                        <div><strong>Software Engineering Intern, Rhino Stream Technologies</strong><p>Tracing connection and performance problems across ~410K telemetry records.</p></div>
                       </li>
                       <li>
                         <span class="os-ab-when">2026</span>
-                        <div><strong>Open-source contributor</strong><p>Compiler, database and routing fixes in Svelte, Prisma, Directus and osm2pgrouting, plus Python examples for Apache Beam.</p></div>
+                        <div><strong>Open-source contributor</strong><p>Merged into Svelte, Prisma, Directus, Supabase, Apache Beam and more.</p></div>
                       </li>
                       <li>
                         <span class="os-ab-when">2022 – 2026</span>
@@ -1117,30 +1102,35 @@
               <sc-if value="{{ folderIsOss }}" hint-placeholder-val="{{ false }}">
                 <div class="os-oss">
                   <header>
-                    <h3>Fixes I sent back to open source.</h3>
-                    <p>{{ ossCount }} pull requests merged across {{ ossRepoCount }} projects. Each one links to the patch and its review.</p>
+                    <h3>{{ ossCount }} merged pull requests</h3>
+                    <p>Across {{ ossRepoCount }} open-source projects. Open one to see the code and the review.</p>
                   </header>
-                  <div class="os-pr-top">
-                    <sc-for list="{{ featuredOss }}" as="o" hint-placeholder-count="3">
+                  <div>
+                    <sc-for list="{{ featuredOss }}" as="o" hint-placeholder-count="5">
                       <a class="os-pr is-top" href="{{ o.url }}" target="_blank" rel="noreferrer">
-                          <strong>{{ o.repo }}</strong>
-                          <span class="os-pr-num">{{ o.num }}</span>
-                          <span class="os-pr-did">{{ o.did }}</span>
-                        </a>
+                        <strong>{{ o.repo }}</strong>
+                        <span class="os-pr-num">{{ o.num }}</span>
+                        <span class="os-pr-did">{{ o.did }}</span>
+                      </a>
                     </sc-for>
                   </div>
-                  <sc-for list="{{ ossGroups }}" as="g" hint-placeholder-count="4">
-                    <section aria-label="{{ g.label }}">
-                      <h4>{{ g.label }}</h4>
-                      <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="5">
-                        <a class="os-pr" href="{{ o.url }}" target="_blank" rel="noreferrer">
-                          <strong>{{ o.repo }}</strong>
-                          <span class="os-pr-num">{{ o.num }}</span>
-                          <span class="os-pr-did">{{ o.did }}</span>
-                        </a>
+                  <sc-if value="{{ ossAll }}" hint-placeholder-val="{{ false }}">
+                    <div class="os-oss-more">
+                      <sc-for list="{{ ossGroups }}" as="g" hint-placeholder-count="4">
+                        <section aria-label="{{ g.label }}">
+                          <h4>{{ g.label }}</h4>
+                          <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="5">
+                            <a class="os-pr" href="{{ o.url }}" target="_blank" rel="noreferrer">
+                              <strong>{{ o.repo }}</strong>
+                              <span class="os-pr-num">{{ o.num }}</span>
+                              <span class="os-pr-did">{{ o.did }}</span>
+                            </a>
+                          </sc-for>
+                        </section>
                       </sc-for>
-                    </section>
-                  </sc-for>
+                    </div>
+                  </sc-if>
+                  <button type="button" class="os-btn-ghost os-oss-toggle" aria-expanded="{{ ossAll }}" onClick="{{ toggleOss }}">{{ ossToggleLabel }}</button>
                 </div>
               </sc-if>
 
@@ -1185,113 +1175,6 @@
             </sc-if>
           </div>
         </sc-if>
-        <sc-if value="{{ win.isSkills }}" hint-placeholder-val="{{ false }}">
-          <div style="display:grid;gap:18px;align-content:start">
-            <div>
-              <p style="margin:0 0 8px;color:var(--ink-faint);font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase">Education &amp; Experience</p>
-              <h2 style="margin:0;color:var(--ink);font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.1;letter-spacing:-0.03em">Education and experience</h2>
-            </div>
-
-            <div class="os-skills-split">
-              <section class="os-card">
-                <div class="os-card-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path><path d="m2 10 10-5 10 5-10 5z"></path></svg>
-                  <h3>Education</h3>
-                </div>
-                <sc-if value="{{ hasEducation }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:grid;gap:10px">
-                    <sc-for list="{{ education }}" as="e" hint-placeholder-count="1">
-                      <article class="os-entry">
-                        <div class="os-entry-top">
-                          <strong>{{ e.title }}</strong>
-                          <span class="os-entry-when">{{ e.when }}</span>
-                        </div>
-                        <p class="os-entry-org">{{ e.org }}</p>
-                        <sc-if value="{{ e.hasNotes }}" hint-placeholder-val="{{ true }}">
-                          <ul class="os-entry-list">
-                            <sc-for list="{{ e.notes }}" as="n" hint-placeholder-count="2"><li>{{ n.text }}</li></sc-for>
-                          </ul>
-                        </sc-if>
-                      </article>
-                    </sc-for>
-                  </div>
-                </sc-if>
-              </section>
-
-              <section class="os-card">
-                <div class="os-card-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
-                  <h3>Experience</h3>
-                </div>
-                <sc-if value="{{ hasExperience }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:grid;gap:10px">
-                    <sc-for list="{{ experience }}" as="x" hint-placeholder-count="1">
-                      <article class="os-entry">
-                        <div class="os-entry-top">
-                          <strong>{{ x.title }}</strong>
-                          <span class="os-entry-when">{{ x.when }}</span>
-                        </div>
-                        <p class="os-entry-org">{{ x.org }}</p>
-                        <sc-if value="{{ x.hasNotes }}" hint-placeholder-val="{{ true }}">
-                          <ul class="os-entry-list">
-                            <sc-for list="{{ x.notes }}" as="n" hint-placeholder-count="3"><li>{{ n.text }}</li></sc-for>
-                          </ul>
-                        </sc-if>
-                      </article>
-                    </sc-for>
-                  </div>
-                </sc-if>
-              </section>
-            </div>
-
-            <section class="os-card">
-              <div class="os-card-head">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
-                <h3>Current focus</h3>
-              </div>
-              <div style="display:grid;gap:11px">
-                <sc-for list="{{ learning }}" as="l" hint-placeholder-count="6">
-                  <div style="display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:12px">
-                    <span style="display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--hair);border-radius:8px;background:var(--chip)">
-                      <sc-if value="{{ l.icon }}" hint-placeholder-val="{{ true }}">
-                        <img src="{{ l.icon }}" alt="" aria-hidden="true" style="width:15px;height:15px;object-fit:contain">
-                      </sc-if>
-                    </span>
-                    <div style="min-width:0">
-                      <strong style="display:block;margin-bottom:2px;color:var(--ink);font-size:14px;font-weight:660;letter-spacing:-0.01em">{{ l.title }}</strong>
-                      <p style="margin:0;color:var(--ink-soft);font-size:13px;line-height:1.5">{{ l.note }}</p>
-                    </div>
-                  </div>
-                </sc-for>
-              </div>
-            </section>
-
-            <section class="os-card">
-              <div class="os-card-head">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
-                <h3>Tools &amp; Tech</h3>
-              </div>
-              <div style="display:grid;gap:13px">
-                <sc-for list="{{ toolGroups }}" as="g" hint-placeholder-count="7">
-                  <section aria-label="{{ g.label }}">
-                    <h5 style="margin:0;color:var(--ink-soft);font-size:12px;font-weight:700;letter-spacing:0.04em">{{ g.label }}</h5>
-                    <ul style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none">
-                      <sc-for list="{{ g.tools }}" as="t" hint-placeholder-count="6">
-                        <li class="os-skill-chip">
-                          <sc-if value="{{ t.icon }}" hint-placeholder-val="{{ true }}">
-                            <img src="{{ t.icon }}" alt="" aria-hidden="true">
-                          </sc-if>
-                          {{ t.name }}
-                        </li>
-                      </sc-for>
-                    </ul>
-                  </section>
-                </sc-for>
-              </div>
-            </section>
-          </div>
-        </sc-if>
-
         <sc-if value="{{ win.isImages }}" hint-placeholder-val="{{ false }}">
           <div style="display:grid;gap:18px;height:100%;align-content:start">
             <div>
@@ -1372,32 +1255,6 @@
   </div>
   </sc-for>
 
-  <sc-if value="{{ coachOpen }}" hint-placeholder-val="{{ false }}">
-  <div role="dialog" aria-modal="true" aria-label="Welcome" class="os-coach" onClick="{{ dismissCoach }}">
-    <div class="os-coach-card" onClick="{{ stopBubble }}">
-      <p class="os-coach-eyebrow">First time here</p>
-      <h2 class="os-coach-title">This works like a desktop.</h2>
-      <p class="os-coach-body">Everything lives behind the icons along the bottom. Open one, drag it, close it with the red dot.</p>
-      <ul class="os-coach-list">
-        <sc-for list="{{ coachItems }}" as="c" hint-placeholder-count="7">
-          <li>
-            <span class="os-coach-icon" style="{{ c.iconStyle }}">
-              <sc-if value="{{ c.artwork }}" hint-placeholder-val="{{ true }}">
-                <img src="{{ c.artwork }}" alt="" aria-hidden="true">
-              </sc-if>
-              <sc-if value="{{ c.mark }}" hint-placeholder-val="{{ false }}">
-                <span class="os-coach-mark">{{ c.mark }}</span>
-              </sc-if>
-            </span>
-            <span class="os-coach-text"><strong>{{ c.label }}</strong>{{ c.note }}</span>
-          </li>
-        </sc-for>
-      </ul>
-      <button type="button" class="os-coach-btn" onClick="{{ dismissCoach }}">Got it</button>
-    </div>
-  </div>
-  </sc-if>
-
   <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
   <div class="os-lightbox" role="dialog" aria-modal="true" aria-label="{{ lb.title }}" onClick="{{ closeLightbox }}">
     <button type="button" class="os-lb-close" aria-label="Close" onClick="{{ closeLightbox }}">
@@ -1438,8 +1295,7 @@
           <span class="os-dock-sep" aria-hidden="true"></span>
         </sc-if>
         <span class="os-dock-item" style="{{ item.wrapStyle }}">
-          <button type="button" class="os-dock-btn" aria-label="{{ item.aria }}" onClick="{{ item.activate }}" style="position:relative;display:grid;place-items:end center;border:0;background:transparent;padding:0">
-            <span style="{{ item.tooltipStyle }}">{{ item.label }}</span>
+          <button type="button" class="os-dock-btn" aria-label="{{ item.aria }}" onClick="{{ item.activate }}" style="position:relative;border:0;background:transparent;padding:0">
             <span class="os-dock-icon {{ item.iconClass }}" style="{{ item.iconStyle }}">
               <sc-if value="{{ item.artwork }}" hint-placeholder-val="{{ true }}">
                 <img src="{{ item.artwork }}" alt="" aria-hidden="true" style="{{ item.artStyle }}">
@@ -1454,8 +1310,9 @@
                 <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
               </sc-if>
             </span>
+            <span class="os-dock-label">{{ item.dockLabel }}</span>
             <sc-if value="{{ item.active }}" hint-placeholder-val="{{ false }}">
-              <span aria-hidden="true" style="position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:999px;background:var(--ink-soft);box-shadow:0 0 0 1px rgba(255,255,255,0.25)"></span>
+              <span aria-hidden="true" style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:999px;background:var(--ink-soft);box-shadow:0 0 0 1px rgba(255,255,255,0.25)"></span>
             </sc-if>
           </button>
         </span>
@@ -1506,9 +1363,8 @@ const QUOTES = [
 
 
 const APPS = [
-  { id: "about", folder: "about", label: "About Me", artwork: "assets/profile/thribhuvan.png", plate: "#e9dfd2" },
-  { id: "skills", label: "Background", artwork: "assets/icons/work-skills.png" },
-  { id: "work", label: "Workspace", artwork: "assets/icons/workspace.png" },
+  { id: "about", folder: "about", label: "About Me", dockLabel: "About", artwork: "assets/profile/thribhuvan.png", plate: "#e9dfd2" },
+  { id: "work", label: "Workspace", dockLabel: "Work", artwork: "assets/icons/workspace.png" },
   { id: "images", label: "Photos", artwork: "assets/icons/photos.png" },
   { id: "github", label: "GitHub", plate: "linear-gradient(160deg,#4c545e 0%,#24292f 52%,#0d1117 100%)", groupStart: true },
   { id: "linkedin", label: "LinkedIn", plate: "linear-gradient(160deg,#3d9ae0 0%,#0a66c2 54%,#054a92 100%)", external: L.linkedin },
@@ -1517,127 +1373,38 @@ const APPS = [
 
 const GEOM = {
   about:   { w: 700, h: 468, x: 150, y: 110, label: "About Me" },
-  skills:  { w: 740, h: 500, x: 160, y: 96,  label: "Background" },
   work:    { w: 960, h: 680, x: 130, y: 84,  label: "Workspace" },
   images:  { w: 730, h: 500, x: 180, y: 92,  label: "Photos" },
   spotify: { w: 400, h: 560, x: 900, y: 120, label: "Spotify" },
   contact: { w: 600, h: 430, x: 420, y: 150, label: "Contact" },
 };
 
-// Shared content for the project cards and résumé view.
+// One line each: the live site and the code say the rest.
 const PROJECTS = [
   {
     name: "Unhold", summary: "A case file for when a bank or UPI account is frozen.",
-    detail: "It organises your evidence and drafts the letters. You review, sign and send each one yourself, because the tool never contacts the bank.",
-    image: "assets/shots/unhold.jpg", live: L.unholdLive, repo: L.unholdRepo,
-    bullets: [
-      "Built a full-stack case workspace with Next.js, TypeScript, Supabase and Express that records what the bank actually said and organises the user’s evidence into a reviewable case file.",
-      "Designed a 5-agent drafting pipeline on a deterministic state machine that produces a case-aware letter draft. The tool never contacts a bank and never sends anything — the user reviews, signs and sends it themselves, and escalation is gated on proof the previous letter went out.",
-      "Handled uploaded documents with PII redaction and append-only consent and audit logs in Postgres, plus heuristic checks that flag a scan for manual review rather than judging it.",
-    ],
-    stack: "Next.js 16, TypeScript, React, Node.js, Express, Supabase, REST APIs",
+    image: "assets/covers/unhold.webp", live: L.unholdLive, repo: L.unholdRepo,
   },
   {
     name: "Tray", summary: "UPI ordering for street stalls and campus canteens.",
-    detail: "Customers scan, pay and get a token while the kitchen sees the order live. The database keeps every stall’s orders separate, and a repeated payment webhook can’t settle an order twice.",
-    image: "assets/shots/tray.jpg", live: L.trayLive, repo: L.trayRepo,
-    bullets: [
-      "Delivered multi-tenant isolation with PostgreSQL row-level security on a single Next.js deployment, preventing cross-tenant data access across stalls and canteens.",
-      "Built two payment paths — P2P UPI with no platform fee, and Razorpay webhooks verified by HMAC and made idempotent so the same webhook cannot settle an order twice.",
-      "Pushed order state to the customer, kitchen and admin clients over Supabase Realtime with a polling fallback, with Redis rate limits and regression tests.",
-    ],
-    stack: "Next.js 15, TypeScript, PostgreSQL, Supabase, Razorpay, Redis, Vercel, CI",
+    image: "assets/covers/tray.webp", live: L.trayLive, repo: L.trayRepo,
   },
   {
     name: "GATE OS", summary: "A study workspace for GATE CS and IT aspirants.",
-    detail: "A planner, focus timer, notes and PDF vault in one place. Access rules in the database keep each student’s notes and files private.",
     image: "assets/shots/gateos.jpg", live: L.gateosLive, repo: null, repoNote: "Source is private",
-    bullets: [
-      "Built on Next.js 16 with the App Router, React 19 and Tailwind v4, with Supabase Postgres, Auth and Storage behind it.",
-      "Enforced isolation in the database rather than the application: row-level security on every table, per-user path prefixes on storage, and a cross-device test that proves one account cannot read another's rows or files.",
-      "Four themes plus accent, font, density and motion options, all driven by CSS custom properties and applied before first paint so the page never flashes the wrong theme.",
-    ],
-    stack: "Next.js 16, React 19, TypeScript, Tailwind v4, Supabase, Vitest, Playwright",
   },
   {
     name: "AquaVision", summary: "Underwater photo restoration that runs without a GPU.",
-    detail: "It detects which of nine kinds of damage a photo has and picks the matching repair. One image takes about 0.8 seconds, measured on a fixed 48-image benchmark.",
-    image: "assets/shots/aquavision.jpg", live: L.aquaLive, repo: L.aquaRepo,
-    bullets: [
-      "Deployed a CPU-only enhancement service with Flask, PyTorch and OpenCV, processing images in about 0.8 s without GPU or paid inference cost.",
-      "Improved restoration quality by +8.2 UCIQE and +3.6 dB PSNR on a 48-image benchmark by routing 9 degradation types through MobileNetV2.",
-      "Added a 17-route smoke/regression harness and Docker deployment with GitHub Actions validation.",
-    ],
-    stack: "Python, Flask, PyTorch, OpenCV, Docker, GitHub Actions, SQLite",
+    image: "assets/covers/aquavision.webp", live: L.aquaLive, repo: L.aquaRepo,
   },
   {
     name: "TrustGrade", summary: "Code grading where tests decide the marks and a teacher approves every AI answer.",
-    detail: "Student code runs in throwaway containers with no network. A Postgres trigger blocks any AI answer that hasn’t gone through review, even if the app is bypassed.",
     image: "assets/shots/trustgrade.jpg", live: L.trustLive, repo: L.trustRepo,
-    bullets: [], stack: "Next.js, Express, PostgreSQL, Prisma, Docker",
   },
 ];
 
 const PROJECT_ORDER = ["Tray", "TrustGrade", "Unhold", "AquaVision", "GATE OS"];
 PROJECTS.sort((a, b) => PROJECT_ORDER.indexOf(a.name) - PROJECT_ORDER.indexOf(b.name));
-
-const ICON = (slug) => "https://cdn.simpleicons.org/" + slug;
-
-// Resume skills, plus frameworks with merged or open upstream PRs from thribhuvan003
-// (Svelte, SvelteKit, Solid, Prisma, Nitro, shadcn/ui, Payload, TanStack, WXT).
-// Slugs verified against cdn.simpleicons.org — null renders the chip without an icon.
-const TOOL_GROUPS = [
-  { label: "Languages", tools: [["TypeScript", "typescript"], ["JavaScript", "javascript"], ["Python", "python"], ["Java", null], ["C++", "cplusplus"], ["SQL", "postgresql"]] },
-  { label: "Web & APIs", tools: [["React", "react"], ["Next.js", "nextdotjs"], ["Node.js", "nodedotjs"], ["Express", "express"], ["Flask", "flask"], ["REST APIs", null]] },
-  { label: "Data", tools: [["PostgreSQL", "postgresql"], ["Supabase", "supabase"], ["Redis", "redis"], ["MongoDB", "mongodb"]] },
-  { label: "Testing & delivery", tools: [["Vitest", "vitest"], ["Playwright", null], ["Pytest", "pytest"], ["Docker", "docker"], ["GitHub Actions", "githubactions"], ["Vercel", "vercel"]] },
-];
-
-// Recruiter-facing: signals depth (systems, security, shipping) not buzzwords
-// Kept to the three that cite evidence. Topic lists with nothing behind them read as a
-// syllabus, and this section sits on the page a recruiter skims for proof.
-const LEARNING = [
-  { title: "Compilers and language tooling", note: "Reading Svelte and SvelteKit internals is where the merged compiler and type-generation fixes came from.", slug: "svelte" },
-  { title: "Postgres under multi-tenant load — RLS, indexes, query plans", note: "Row-level security and partial indexes as they behave under multi-tenant load.", slug: "postgresql" },
-  { title: "Idempotency and retry safety", note: "Razorpay webhook handling verified by HMAC, built so an order can never settle twice.", slug: "redis" },
-];
-
-// From the résumé in assets/docs. An empty array renders an empty state rather than a
-// placeholder, so nothing unverified ever ships.
-const EDUCATION = [
-  {
-    title: "B.Tech, Computer Science and Engineering",
-    org: "Jawaharlal Nehru Technological University Anantapur (JNTUA)",
-    when: "Aug 2022 – Sep 2026",
-    notes: [
-      "Class of 2026 · CGPA 7.6/10.",
-      "Coursework includes data structures, databases, operating systems and computer networks.",
-      
-    ],
-  },
-];
-
-const EXPERIENCE = [
-  {
-    title: "Software Engineering Intern",
-    org: "Rhino Stream Technologies",
-    when: "Oct 2026 – Present",
-    notes: [
-      "Investigate connectivity and performance issues across ~410K CockroachDB telemetry records: session outcomes, reconnects, latency, jitter and frame rate, using Python, SQL and logs.",
-      "Design a restartable 200-session enrichment pipeline with concurrency-safe job claims and failure tags; evaluate query plans, indexing and memory cost.",
-    ],
-  },
-  {
-    title: "Open-source contributor",
-    org: "Svelte · Prisma · Directus · Supabase · Apache Beam",
-    when: "2026",
-    notes: [
-      "One Prisma fix stopped a row from showing another row’s data. A Supabase fix stopped a login session from surviving sign-out.",
-      "A Directus fix stopped a schema update from deleting a whole collection by mistake.",
-      "Added focused regression tests and worked through maintainer review.",
-    ],
-  },
-];
 
 const GALLERY = [
   { src: "assets/photos/clip.mp4", poster: "assets/photos/clip-poster.jpg", title: "Playing guitar", kind: "Video", video: true, featured: true },
@@ -1666,55 +1433,43 @@ const RESUME_PDF = "assets/docs/Thribhuvan-P-Resume.pdf?v=20261223-1";
 // the embed switches to whatever track is actually playing.
 const SPOTIFY_PLAYLIST = "6I4LaQ2xHEAaiI9hSKQWfk";
 
-// Merged upstream PRs, verified against the GitHub API on 2026-12-23.
+// Merged upstream PRs, verified against the GitHub API on 2026-12-29.
 // Private employer repositories are left out because visitors cannot open them.
 // Update this list rather than hardcoding a count anywhere in the copy.
 // Ordered by how much weight the repo carries with a reader, not by merge date, so the
 // strongest work is read first. Avoid literal {{ }} in these strings — the template
 // engine interpolates that syntax.
 const OSS = [
-  { repo: 'sveltejs/svelte', num: 18521, group: 'web',
-    did: 'A keyed each block with a computed destructuring key crashed at runtime. I fixed how the compiler binds that key.' },
-  { repo: 'prisma/orm', num: 29701, group: 'data',
-    did: 'Bytes columns were views into a buffer Node shares, so one row could show another row’s data. Each value now gets its own copy.' },
-  { repo: 'directus/directus', num: 27880, group: 'data',
-    did: 'Removing one nested setting could be read as deleting the whole collection when a schema was applied. It is now treated as an edit.' },
-  { repo: 'prisma/orm', num: 30107, group: 'data',
-    did: 'Including a relation on a multi-column key matched only the first column and quietly returned the wrong rows. It now uses every column.' },
-  { repo: 'supabase/ssr', num: 258, group: 'data',
-    did: 'Sign-out left a domain-scoped cookie behind, so a session could survive logout.' },
-  { repo: 'supabase/supabase-js', num: 2537, group: 'data',
-    did: 'Storage errors only had a message to match on. They now carry the service’s error code.' },
-  { repo: 'solidjs/solid', num: 2875, group: 'web',
-    did: 'The package pointed to a types file it never shipped, so TypeScript users got no types. I corrected the build output.' },
-  { repo: 'sveltejs/kit', num: 16329, group: 'web',
-    did: 'Type generation skipped routes that export destructured constants. It now sees them.' },
-  { repo: 'nitrojs/nitro', num: 4422, group: 'web',
-    did: 'The cookie that pins a visitor to one Vercel deployment was dropped when they arrived from another site.' },
-  { repo: 'nitrojs/nitro', num: 4412, group: 'web',
-    did: 'Prerendered pages ending in a slash fell through to the server on Vercel. They are served as static files again.' },
-  { repo: 'refined-github/refined-github', num: 9777, group: 'web',
-    did: 'Commit labels like Fix or Feature lost their colour because matching was case-sensitive.' },
-  { repo: 'rjsf-team/react-jsonschema-form', num: 5150, group: 'web',
-    did: 'An intentionally empty option title was replaced by a fallback label.' },
-  { repo: 'wxt-dev/wxt', num: 2486, group: 'web',
-    did: 'Mustache-style tokens in translations were mistaken for named substitutions. They now pass through untouched.' },
-  { repo: 'the-virtual-brain/tvb-root', num: 851, group: 'science',
-    did: 'Bad mesh input crashed Python outright in the brain simulator’s distance code. It now raises a clear error.' },
-  { repo: 'pgRouting/osm2pgrouting', num: 336, group: 'science',
-    did: 'Forward travel time used the backward speed limit, so roads with two limits got the wrong cost.' },
-  { repo: 'arviz-devs/arviz-stats', num: 618, group: 'science',
-    did: 'Multimodal credible intervals came out too narrow because they stopped at bin centres. They now reach the bin edges.' },
-  { repo: 'sugarlabs/musicblocks', num: 7731, group: 'science',
-    did: 'Numeric action names were changed on import, which broke older classroom projects.' },
-  { repo: 'sugarlabs/musicblocks', num: 7727, group: 'science',
-    did: 'Trailing metadata in old project files was read as a block, so the file failed to load.' },
-  { repo: 'apache/beam', num: 42110, group: 'docs',
-    did: 'Added tested Python WithKeys examples and repaired stale links across the transform pages.' },
-  { repo: 'apache/beam', num: 42111, group: 'docs',
-    did: 'Added Python examples for side inputs and pipeline assertions, with a test.' },
-  { repo: 'wxt-dev/wxt', num: 2485, group: 'docs',
-    did: 'Made the onboarding demo match what new users see on first run.' },
+  { repo: 'sveltejs/svelte', num: 18521, group: 'web', did: 'Fixed a crash in keyed lists with computed keys.' },
+  { repo: 'prisma/orm', num: 29701, group: 'data', did: 'Stopped one row from showing another row’s data.' },
+  { repo: 'directus/directus', num: 27880, group: 'data', did: 'Stopped a schema update from deleting a collection.' },
+  { repo: 'prisma/orm', num: 30107, group: 'data', did: 'Fixed relations that returned the wrong rows.' },
+  { repo: 'supabase/ssr', num: 258, group: 'data', did: 'Fixed sessions that could survive sign-out.' },
+  { repo: 'supabase/supabase-js', num: 2537, group: 'data', did: 'Added the service’s error code to storage errors.' },
+  { repo: 'solidjs/solid', num: 2875, group: 'web', did: 'Fixed types missing from the published package.' },
+  { repo: 'sveltejs/kit', num: 16329, group: 'web', did: 'Fixed type generation for destructured exports.' },
+  { repo: 'nitrojs/nitro', num: 4422, group: 'web', did: 'Fixed a deployment cookie lost on cross-site visits.' },
+  { repo: 'nitrojs/nitro', num: 4412, group: 'web', did: 'Fixed prerendered pages missing their static files.' },
+  { repo: 'refined-github/refined-github', num: 9777, group: 'web', did: 'Fixed label colours for capitalised commit types.' },
+  { repo: 'rjsf-team/react-jsonschema-form', num: 5150, group: 'web', did: 'Kept option titles that are empty on purpose.' },
+  { repo: 'wxt-dev/wxt', num: 2486, group: 'web', did: 'Left mustache-style tokens in translations alone.' },
+  { repo: 'the-virtual-brain/tvb-root', num: 851, group: 'science', did: 'Turned a hard crash on bad mesh input into a clear error.' },
+  { repo: 'pgRouting/osm2pgrouting', num: 336, group: 'science', did: 'Fixed travel times on roads with two speed limits.' },
+  { repo: 'arviz-devs/arviz-stats', num: 618, group: 'science', did: 'Fixed credible intervals that came out too narrow.' },
+  { repo: 'sugarlabs/musicblocks', num: 7731, group: 'science', did: 'Kept numeric action names when importing projects.' },
+  { repo: 'sugarlabs/musicblocks', num: 7727, group: 'science', did: 'Fixed old project files that failed to load.' },
+  { repo: 'apache/beam', num: 42110, group: 'docs', did: 'Added Python WithKeys examples and fixed stale links.' },
+  { repo: 'apache/beam', num: 42111, group: 'docs', did: 'Added Python examples for side inputs and assertions.' },
+  { repo: 'wxt-dev/wxt', num: 2485, group: 'docs', did: 'Updated the onboarding demo to match the first run.' },
+];
+
+// Homepage row. `num` must exist in OSS; the link and the hover text come from there.
+const HERO_OSS = [
+  { name: "Svelte", num: 18521, logo: "assets/icons/oss/svelte.svg" },
+  { name: "Prisma", num: 29701, logo: "assets/icons/oss/prisma.svg", cls: "is-dark-mark" },
+  { name: "Supabase", num: 258, logo: "assets/icons/oss/supabase.svg" },
+  { name: "Directus", num: 27880, logo: "assets/icons/oss/directus.svg" },
+  { name: "Apache Beam", num: 42110, logo: "assets/icons/oss/beam.svg" },
 ];
 
 const OSS_GROUPS = [
@@ -1732,22 +1487,7 @@ const FOLDER_META = {
   film: { title: "Film", count: "1 item" },
 };
 
-// Remember the chosen appearance, and honour the OS setting on a first visit.
-const THEME_KEY = "os-theme";
-const SEEN_KEY = "os-seen-guide";
-function firstVisit() {
-  try { return window.localStorage.getItem(SEEN_KEY) !== "1"; } catch (e) { return true; }
-}
-function initialTheme(props) {
-  try {
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (saved === "light" || saved === "dark") return saved;
-  } catch (e) { /* storage blocked */ }
-  try {
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
-  } catch (e) { /* no matchMedia */ }
-  return (props && props.theme) || "light";
-}
+// Every visit opens light. Dark is only ever the visitor’s own tap, for that visit.
 
 class Component extends DCLogic {
   constructor(props) {
@@ -1756,7 +1496,7 @@ class Component extends DCLogic {
     Object.keys(GEOM).forEach((id, i) => { w[id] = { ...GEOM[id], open: false, minimized: false, maximized: false, z: 200 + i }; });
     const vp = this.viewport();
     this._motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    this.state = { theme: initialTheme(props), windows: w, folder: null, zTop: 220, vp, dockX: null, dockCenters: null, lightbox: null, np: null, coach: firstVisit(), quote: Math.floor(Math.random() * QUOTES.length), reducedMotion: this._motion.matches, toast: false };
+    this.state = { theme: (props && props.theme) || "light", windows: w, folder: null, zTop: 220, vp, dockX: null, dockCenters: null, lightbox: null, ossAll: false, np: null, quote: Math.floor(Math.random() * QUOTES.length), reducedMotion: this._motion.matches, toast: false };
     this._dockRaf = 0;
     this._returnFocus = null;
   }
@@ -1769,13 +1509,6 @@ class Component extends DCLogic {
     return { w, h, phone, tablet, compact: phone || tablet, label: phone ? "phone" : tablet ? "tablet" : "desktop" };
   }
 
-  dismissCoach() {
-    try { window.localStorage.setItem(SEEN_KEY, "1"); } catch (e) { /* storage blocked */ }
-    this.setState({ coach: false });
-    const dock = document.querySelector('.os-dock-btn');
-    if (dock) dock.focus();
-  }
-
   componentDidMount() {
     this._onMotion = (e) => this.setState({ reducedMotion: e.matches, ...(e.matches ? { dockX: null } : {}) });
     this._motion.addEventListener("change", this._onMotion);
@@ -1786,10 +1519,6 @@ class Component extends DCLogic {
       if (document.querySelector('.os-quote:hover, .os-quote:focus-within')) return;
       this.nextQuote();
     }, 12000);
-    if (this.state.coach) {
-      const button = document.querySelector('.os-coach-btn');
-      if (button) button.focus();
-    }
     this._onHash = () => {
       const folder = window.location.hash.slice(1);
       if (FOLDERS.some((f) => f.id === folder)) this.showFolder(folder, false);
@@ -1808,13 +1537,13 @@ class Component extends DCLogic {
           const win = windows[id];
           if (!win.open || win.maximized) return;
           const maxW = Math.max(280, vp.w - 24);
-          const maxH = Math.max(240, vp.h - 100);
+          const maxH = Math.max(240, vp.h - 136);
           windows[id] = {
             ...win,
             w: Math.min(win.w, maxW),
             h: Math.min(win.h, maxH),
             x: Math.max(8, Math.min(win.x, vp.w - Math.min(win.w, maxW) - 8)),
-            y: Math.max(28, Math.min(win.y, vp.h - Math.min(win.h, maxH) - 84)),
+            y: Math.max(36, Math.min(win.y, vp.h - Math.min(win.h, maxH) - 100)),
           };
         });
         // Dock geometry changes with the viewport, so drop the cached resting centres
@@ -1824,16 +1553,7 @@ class Component extends DCLogic {
     window.addEventListener("resize", this._onResize);
     this._egg = "";
     this._onKey = (e) => {
-      if (!this.state.coach && this.state.lightbox === null) this.watchEgg(e);
-      if (this.state.coach) {
-        if (e.key === "Escape") this.dismissCoach();
-        if (e.key === "Tab") {
-          e.preventDefault();
-          const button = document.querySelector('.os-coach-btn');
-          if (button) button.focus();
-        }
-        return;
-      }
+      if (this.state.lightbox === null) this.watchEgg(e);
       if (this.state.lightbox === null) return;
       if (e.key === "Escape") this.closeLightbox();
       else if (e.key === "Tab") {
@@ -1895,11 +1615,11 @@ class Component extends DCLogic {
   fitGeom(id, vp) {
     const g = GEOM[id] || { w: 720, h: 520, x: 80, y: 80 };
     const maxW = Math.max(280, vp.w - 24);
-    const maxH = Math.max(260, vp.h - 100);
+    const maxH = Math.max(260, vp.h - 136); // 36 above, dock and a gap below
     const w = Math.min(g.w, maxW);
     const h = Math.min(g.h, maxH);
     const x = Math.max(8, Math.min(Math.round((vp.w - w) / 2), vp.w - w - 8));
-    const y = Math.max(36, Math.min(Math.round((vp.h - h) / 2) - 20, vp.h - h - 90));
+    const y = Math.max(36, Math.min(Math.round((vp.h - h) / 2) - 20, vp.h - h - 100));
     return { w, h, x, y };
   }
 
@@ -1914,7 +1634,7 @@ class Component extends DCLogic {
   // Quotes only move while the desktop itself is in view.
   quotesLive() {
     const s = this.state;
-    if (document.hidden || s.coach || s.lightbox !== null) return false;
+    if (document.hidden || s.lightbox !== null) return false;
     return !Object.values(s.windows).some((w) => w.open && !w.minimized);
   }
 
@@ -2360,7 +2080,7 @@ class Component extends DCLogic {
           // Leave room under top chrome on desktop; on phone top-left is free (theme moved to right)
           top: sheet ? (phone ? 8 : 36) : Math.max(w.y, phone ? 8 : 36),
           width: sheet ? "calc(100% - 16px)" : w.w,
-          height: sheet ? (phone ? "calc(100% - 86px)" : "calc(100% - 120px)") : w.h,
+          height: sheet ? (phone ? "calc(100% - 86px)" : "calc(100% - 128px)") : w.h,
           transform: "none",
           // Geometry never tweens through width/height/left/top: that re-lays out the
           // whole window every frame and the content visibly reflows and jumps. Size
@@ -2413,7 +2133,7 @@ class Component extends DCLogic {
         },
         isAbout: w.id === "about", isWorkspace: w.id === "work",
         isImages: w.id === "images", isSpotify: w.id === "spotify",
-        isContact: w.id === "contact", isSkills: w.id === "skills",
+        isContact: w.id === "contact",
         focus: () => this.focus(w.id),
         stopDrag: (e) => this.stopDrag(e),
         close: (e) => {
@@ -2455,16 +2175,14 @@ class Component extends DCLogic {
       if (!phone && !s.reducedMotion && s.dockX !== null && centers && centers[i] !== undefined) {
         const dx = (s.dockX - centers[i]) / SIGMA;
         scale = 1 + AMP * Math.exp(-dx * dx);
-        lift = -(scale - 1) * 30;
+        lift = -(scale - 1) * 6;
       }
-      // Label shows for the icon nearest the cursor, and only once it is actually magnified
-      const hovering = !phone && scale > 1 + AMP * 0.55;
       const isSpotify = app.id === "spotify";
       const iconBg = isSpotify
         ? "#1DB954"
         : (app.artwork ? (app.plate || "#f7f9fc") : app.plate);
       return {
-        label: app.label,
+        label: app.label, dockLabel: app.dockLabel || app.label,
         groupStart: !!app.groupStart,
         aria: app.external ? "Open " + app.label + " in a new tab" : (st && st.minimized ? "Restore " : st && st.open ? "Focus " : "Open ") + app.label,
         active: !!(st && st.open && !app.external),
@@ -2475,19 +2193,16 @@ class Component extends DCLogic {
           display: "inline-flex",
           alignItems: "flex-end",
           justifyContent: "center",
-          transformOrigin: "50% 100%",
-          transform: "translate3d(0," + lift.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")",
-          marginInline: phone ? "0px" : ((scale - 1) * 22).toFixed(2) + "px",
-          // Short transition: long enough to smooth the settle, short enough to track the cursor
-          transition: s.dockX === null
-            ? "transform 240ms cubic-bezier(0.22,1,0.36,1), margin-inline 240ms cubic-bezier(0.22,1,0.36,1)"
-            : "transform 70ms linear, margin-inline 70ms linear",
-          willChange: "transform",
-          zIndex: hovering ? 5 : 1,
+          marginInline: phone ? "0px" : ((scale - 1) * 14).toFixed(2) + "px",
+          transition: s.dockX === null ? "margin-inline 240ms cubic-bezier(0.22,1,0.36,1)" : "margin-inline 70ms linear",
         },
         iconStyle: {
           position: "relative", display: "grid", placeItems: "center", isolation: "isolate",
-          width: phone ? 40 : 52, height: phone ? 40 : 52,
+          width: phone ? 40 : 48, height: phone ? 40 : 48,
+          transformOrigin: "50% 100%",
+          transform: "translate3d(0," + lift.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")",
+          // Short transition: long enough to smooth the settle, short enough to track the cursor
+          transition: s.dockX === null ? "transform 240ms cubic-bezier(0.22,1,0.36,1)" : "transform 70ms linear",
           overflow: "hidden",
           borderRadius: phone ? 11 : SQUIRCLE,
           background: iconBg,
@@ -2495,21 +2210,6 @@ class Component extends DCLogic {
         },
         // Uniform artwork across every icon — no per-app zoom, so all plates read the same size
         artStyle: { position: "absolute", inset: 0, zIndex: 2, width: "100%", height: "100%", objectFit: "cover", objectPosition: app.id === "about" ? "50% 24%" : "center", pointerEvents: "none" },
-        // The wrapper is scaled up to 1.55x on hover; counter-scale so the chip keeps a constant
-        // on-screen size and sits a fixed distance above the icon (macOS behaviour).
-        tooltipStyle: {
-          position: "absolute", bottom: "calc(100% + " + (7 / scale).toFixed(2) + "px)", left: "50%", zIndex: 6,
-          transform: "translateX(-50%) scale(" + ((hovering ? 1 : 0.94) / scale).toFixed(3) + ")",
-          transformOrigin: "bottom center",
-          opacity: hovering ? 1 : 0, pointerEvents: "none", whiteSpace: "nowrap",
-          border: 0, borderRadius: 6,
-          background: dark ? "rgba(236,241,248,0.94)" : "rgba(22,24,28,0.92)",
-          boxShadow: "0 6px 18px rgba(6,20,40,0.28)",
-          color: dark ? "#12161c" : "#f4f6fa", padding: "4px 8px",
-          fontFamily: "'Geist Mono',ui-monospace,monospace",
-          fontSize: 10, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase",
-          transition: "opacity 130ms ease, transform 130ms ease",
-        },
         activate: () => {
           if (st && st.open && !st.minimized && !app.external) this.focus(app.id);
           else this.open(app);
@@ -2543,7 +2243,7 @@ class Component extends DCLogic {
       url: "https://github.com/" + o.repo + "/pull/" + o.num,
       num: "#" + o.num,
     }));
-    const featuredPrs = new Set(["#18521", "#29701", "#27880"]);
+    const featuredPrs = new Set(["#18521", "#29701", "#27880", "#30107", "#258"]);
 
     const hasOpenWin = Object.keys(s.windows).some((id) => s.windows[id].open && !s.windows[id].minimized);
     return {
@@ -2555,7 +2255,7 @@ class Component extends DCLogic {
       quoteBarClass: s.reducedMotion ? "" : (s.quote % 2 ? "q-run-b" : "q-run-a"),
       quoteBarStyle: {
         animationDuration: this.quoteSeconds(QUOTES[s.quote]) + "s",
-        ...(s.coach || s.lightbox !== null || hasOpenWin ? { animationPlayState: "paused" } : {}),
+        ...(s.lightbox !== null || hasOpenWin ? { animationPlayState: "paused" } : {}),
       },
       quoteTick: (e) => {
         if (e && e.target !== e.currentTarget) return;
@@ -2643,7 +2343,6 @@ class Component extends DCLogic {
       })(),
       toggleTheme: () => {
         var next = dark ? "light" : "dark";
-        try { window.localStorage.setItem(THEME_KEY, next); } catch (e) { /* private mode */ }
         this.setState({ theme: next });
       },
       folderIsProjects: s.folder === "projects",
@@ -2657,26 +2356,15 @@ class Component extends DCLogic {
       ossRepoCount: new Set(OSS.map((o) => o.repo)).size,
       featuredOss: ossRows.filter((o) => featuredPrs.has(o.num)),
       remainingOss: ossRows.filter((o) => !featuredPrs.has(o.num)),
+      heroOss: HERO_OSS.map((h) => { const o = ossRows.find((x) => x.num === "#" + h.num); return { ...h, cls: h.cls || "", url: o.url, did: o.did }; }),
+      ossAll: s.ossAll,
+      ossToggleLabel: s.ossAll ? "Show fewer" : "Show all " + OSS.length,
+      toggleOss: () => this.setState((st) => ({ ossAll: !st.ossAll })),
       ossGroups: OSS_GROUPS.map((g) => ({ ...g, items: ossRows.filter((o) => o.group === g.id && !featuredPrs.has(o.num)) })),
       hasGallery: GALLERY.length > 0,
-      hasEducation: EDUCATION.length > 0,
-      hasExperience: EXPERIENCE.length > 0,
-      education: EDUCATION.map((e) => ({ ...e, hasNotes: !!(e.notes && e.notes.length), notes: (e.notes || []).map((text) => ({ text })) })),
-      experience: EXPERIENCE.map((e) => ({ ...e, hasNotes: !!(e.notes && e.notes.length), notes: (e.notes || []).map((text) => ({ text })) })),
-      learning: LEARNING.map((l) => ({ ...l, icon: l.slug ? ICON(l.slug) : null })),
-      toolGroups: TOOL_GROUPS.map((g) => ({
-        label: g.label,
-        names: g.tools.map(([name]) => name).join(", "),
-        tools: g.tools.map(([name, slug]) => ({ name, icon: slug ? ICON(slug) : null })),
-      })),
-      cvProjects: PROJECTS.map((p) => ({
-        ...p,
-        hasBullets: !!(p.bullets && p.bullets.length),
-        bulletList: (p.bullets || []).map((text) => ({ text })),
-      })),
       projects: PROJECTS.map((p, i) => ({
         ...p,
-        alt: p.name === "AquaVision" ? "The same underwater photo before and after restoration" : p.name + " home screen",
+        alt: p.image.includes("/covers/") ? p.name + " cover art" : p.name + " home screen",
         liveLabel: "Open " + p.name + " live",
         codeLabel: p.name + " code on GitHub",
         rowStyle: {
@@ -2688,31 +2376,7 @@ class Component extends DCLogic {
           padding: i === 0 ? "8px 0 11px" : "11px 0",
         },
       })),
-      coachOpen: !!s.coach,
       toastOpen: !!s.toast,
-      coachItems: [
-        { id: "about",   label: "About Me",   note: " — who I am, in one screen." },
-        { id: "skills",  label: "Background", note: " — education, open source, the stack I use." },
-        { id: "work",    label: "Workspace",  note: " — projects, merged patches, a short film and my resume." },
-        { id: "images",  label: "Photos",     note: " — travel shots and a guitar clip." },
-        { id: "github",  label: "GitHub",     note: " — the code behind all of it." },
-        { id: "linkedin",label: "LinkedIn",   note: " — the formal version." },
-        { id: "spotify", label: "Spotify",    note: " — what I work to. It plays." },
-      ].map((c) => {
-        const app = APPS.filter((a) => a.id === c.id)[0] || {};
-        return {
-          label: c.label, note: c.note,
-          artwork: app.artwork || null,
-          mark: app.artwork ? null : (c.id === "github" ? "GH" : c.id === "linkedin" ? "in" : "♪"),
-          iconStyle: {
-            background: app.artwork ? "transparent" : (app.plate || "var(--chip)"),
-            color: "#fff",
-          },
-        };
-      }),
-      dismissCoach: () => {
-        this.dismissCoach();
-      },
       lightboxOpen: s.lightbox !== null,
       lb: (() => {
         const g = s.lightbox === null ? null : GALLERY[s.lightbox];

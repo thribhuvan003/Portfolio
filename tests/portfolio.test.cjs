@@ -47,7 +47,7 @@ test('minimized windows are removed and can be restored from the dock', () => {
 });
 test('featured and remaining contributions are complete and disjoint', () => {
   const { app } = setup(); const vals = app.renderVals();
-  assert.equal(vals.featuredOss.length, 3);
+  assert.equal(vals.featuredOss.length, 5);
   assert.equal(new Set([...vals.featuredOss, ...vals.remainingOss].map((x) => x.url)).size, vals.ossCount);
 });
 test('deep links and browser back restore the expected section', () => {
@@ -66,21 +66,36 @@ test('gallery close returns focus to the opener', () => {
   app.closeLightbox(); assert.equal(app.state.lightbox, null); assert.equal(focused, true);
 });
 
-test('first-visit guide stays dismissed on return visits', () => {
-  const storage = new Map();
-  const { app } = setup(1366, storage);
-  assert.equal(app.renderVals().coachOpen, true);
-  app.renderVals().dismissCoach();
-  assert.equal(app.renderVals().coachOpen, false);
-  assert.equal(setup(1366, storage).app.renderVals().coachOpen, false);
+test('every visit opens light, whatever the device setting or an old saved choice', () => {
+  for (const storage of [new Map(), new Map([['os-theme', 'dark']])]) {
+    const { app } = setup(390, storage, true); // matchMedia answers yes to everything, dark included
+    assert.equal(app.renderVals().theme, 'light');
+    app.renderVals().toggleTheme(); assert.equal(app.renderVals().theme, 'dark');
+  }
 });
 
-test('guide remains usable when browser storage is blocked', () => {
-  const storage = { get() { throw new Error('Storage blocked'); }, set() { throw new Error('Storage blocked'); } };
-  const { app } = setup(390, storage);
-  assert.equal(app.renderVals().coachOpen, true);
-  assert.doesNotThrow(() => app.renderVals().dismissCoach());
-  assert.equal(app.renderVals().coachOpen, false);
+test('nothing covers the page on a first visit', () => {
+  assert.equal(setup().app.renderVals().coachOpen, undefined);
+  assert.ok(!html.includes('os-coach'));
+});
+
+test('the dock names every app and Background is gone', () => {
+  const labels = Array.from(setup().app.renderVals().dock, (x) => x.dockLabel);
+  assert.deepEqual(labels, ['About', 'Work', 'Photos', 'GitHub', 'LinkedIn', 'Spotify']);
+});
+
+test('homepage logos link to merged pull requests from the list', () => {
+  const vals = setup().app.renderVals();
+  const all = [...vals.featuredOss, ...vals.remainingOss].map((x) => x.url);
+  assert.deepEqual(Array.from(vals.heroOss, (x) => x.name), ['Svelte', 'Prisma', 'Supabase', 'Directus', 'Apache Beam']);
+  for (const x of vals.heroOss) { assert.ok(all.includes(x.url), x.url); assert.ok(existsSync(x.logo), x.logo); }
+});
+
+test('Open Source starts with five fixes and expands to the full list', () => {
+  const { app } = setup(390); app.renderVals().showOss();
+  assert.equal(app.renderVals().ossAll, false); assert.equal(app.renderVals().ossToggleLabel, 'Show all 21');
+  app.renderVals().toggleOss();
+  assert.equal(app.renderVals().ossAll, true); assert.equal(app.renderVals().ossToggleLabel, 'Show fewer');
 });
 
 test('launcher uses the same coordinate system as an open folder', () => {
@@ -120,8 +135,6 @@ test('quotes advance when the reading line completes, only on the visible deskto
   const { app, document, timers } = setup(); app.componentDidMount();
   const initial = app.renderVals().quoteText;
   assert.equal(typeof initial, 'string');
-  app.renderVals().quoteTick(); assert.equal(app.renderVals().quoteText, initial, 'guide is open');
-  app.renderVals().dismissCoach();
   app.renderVals().quoteTick(); assert.notEqual(app.renderVals().quoteText, initial);
   assert.equal(app.renderVals().quoteToggle, undefined);
   app.renderVals().showProjects(); const folderQuote = app.renderVals().quoteText;
@@ -135,7 +148,6 @@ test('quotes advance when the reading line completes, only on the visible deskto
 
 test('reduced motion disables window transitions and swaps quotes without animation', () => {
   const { app, timers } = setup(390, new Map(), true); app.componentDidMount();
-  app.renderVals().dismissCoach();
   assert.equal(app.renderVals().quoteAnimClass, '');
   assert.equal(app.renderVals().quoteBarClass, '');
   const quote = app.renderVals().quoteText;
@@ -181,7 +193,6 @@ test('all quotes have distinct text, clear attribution and a source', () => {
 test('typing skadoosh on the desktop shows the Po toast, but not inside a text field', () => {
   const { app, events, timers } = setup();
   app.componentDidMount();
-  app.setState({ coach: false });
   const type = (word, target) => [...word].forEach((key) => events.keydown({ key, target, preventDefault() {} }));
   type('skadoo', { tagName: 'INPUT' }); type('sh');
   assert.equal(app.renderVals().toastOpen, false);

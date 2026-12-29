@@ -15,3 +15,14 @@
 - Say "pull requests merged", not "fixes": three of the 21 are docs or examples. Private employer repositories are not counted.
 - The film in `assets/film` loads only when played. It was made with Cinetic v3 guidance; its source is kept outside this repository.
 - Resume is the general `Thribhuvan_P_Software_Engineer.pdf` (2026-12-22). Location is Bengaluru and the degree ends Sep 2026, to match it.
+
+## 2026-12-29
+
+- Every visit opens light. Dark is only the visitor’s tap and is not remembered.
+- No welcome popup; the dock shows names instead. Background was folded into About Me.
+- The homepage leads with merged PRs: logos link straight to the pull request (list in `HERO_OSS`).
+- Open Source shows five one-line fixes, then "Show all". Projects are a picture, one line and links.
+- Quotes are desktop and tablet only.
+- Keep `assets/shots/aqua-before.jpg` and `aqua-after.jpg`: the film script outside this repository reads them.
+- From 1181px wide, merged work is a card top-left that mirrors the quote. Check layouts at real browser heights (1366x641, 1536x790), not full-screen ones.
+- Project covers live in `assets/covers`; `assets/shots` stays for the film.
