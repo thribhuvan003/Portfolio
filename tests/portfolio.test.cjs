@@ -213,6 +213,8 @@ test('every project is live and its screenshot exists', () => {
   const vals = setup().app.renderVals();
   assert.equal(vals.liveCount, vals.projectCount);
   for (const p of vals.projects) assert.ok(existsSync(p.image), p.image);
+  assert.equal(vals.projects.map((p) => p.name).join(), 'GATE OS,Unhold,AquaVision,Tray,TrustGrade');
+  assert.doesNotMatch(html, /CGPA/i);
 });
 test('the film opens from the launcher and from a shared link', () => {
   const { app, window } = setup(); app.renderVals().showFilm();

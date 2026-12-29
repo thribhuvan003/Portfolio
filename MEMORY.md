@@ -11,7 +11,7 @@
 
 ## 2026-12-23
 
-- Projects are one per row, each with a current 16:9 capture. TrustGrade replaced TabMind so every listed project is live.
+- Projects are one per row, each with a current 16:9 capture. TrustGrade replaced TabMind so every listed project is live. Order set by the user on 2026-12-29: GATE OS, Unhold, AquaVision, Tray, TrustGrade. No CGPA on the site.
 - Say "pull requests merged", not "fixes": three of the 21 are docs or examples. Private employer repositories are not counted.
 - The film in `assets/film` loads only when played. Since 2026-12-29 it is the user's own "Little fixes, real impact" (80 s, with sound), used unmodified.
 - Resume is the general `Thribhuvan_P_Software_Engineer.pdf` (2026-12-22). Location is Bengaluru and the degree ends Sep 2026, to match it.
