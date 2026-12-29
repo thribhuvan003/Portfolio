@@ -307,8 +307,8 @@
   .os-pr:hover strong { color: var(--accent); }
   .os-pr:focus-visible, .os-film-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
   .os-pr.is-top strong { font-size: 16px; }
-  .os-film { max-width: 860px; margin: 0 auto; }
-  .os-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #f0ece4; }
+  .os-film { max-width: min(860px, max(320px, calc((100dvh - 316px) * 16 / 9))); margin: 0 auto; }
+  .os-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0f2032; }
   .os-film figcaption { margin-top: 12px; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
   .os-film-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 12px; border: 1px solid var(--hair); border-radius: 10px; background: var(--chip); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
   .os-film-open:hover { color: var(--accent); }
@@ -1136,8 +1136,8 @@
 
               <sc-if value="{{ folderIsFilm }}" hint-placeholder-val="{{ false }}">
                 <figure class="os-film">
-                  <video src="assets/film/thribhuvan-film.mp4" poster="assets/film/thribhuvan-film-poster.jpg" controls="controls" playsinline="playsinline" preload="none" width="1920" height="1080" aria-label="Short film about Thribhuvan’s merged fixes and live products"></video>
-                  <figcaption>Three merged fixes and five products, in about twenty seconds. The animations illustrate the bugs, and the product screens are real captures.</figcaption>
+                  <video src="assets/film/little-fixes-real-impact.mp4" poster="assets/film/little-fixes-real-impact.jpg" controls="controls" playsinline="playsinline" preload="none" width="1920" height="1080" aria-label="Little fixes, real impact: a short film about Thribhuvan’s open-source work"></video>
+                  <figcaption>Seven of my merged fixes, explained in 80 seconds. Sound on.</figcaption>
                 </figure>
               </sc-if>
 

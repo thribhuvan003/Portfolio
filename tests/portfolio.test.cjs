@@ -218,4 +218,5 @@ test('the film opens from the launcher and from a shared link', () => {
   const { app, window } = setup(); app.renderVals().showFilm();
   assert.equal(app.state.folder, 'film'); assert.equal(window.location.hash, '#film');
   assert.equal(app.renderVals().rootFolders.length, 4);
+  for (const f of html.match(/assets\/film\/[\w.-]+/g)) assert.ok(existsSync(f), f);
 });

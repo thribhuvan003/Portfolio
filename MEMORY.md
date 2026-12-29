@@ -13,7 +13,7 @@
 
 - Projects are one per row, each with a current 16:9 capture. TrustGrade replaced TabMind so every listed project is live.
 - Say "pull requests merged", not "fixes": three of the 21 are docs or examples. Private employer repositories are not counted.
-- The film in `assets/film` loads only when played. It was made with Cinetic v3 guidance; its source is kept outside this repository.
+- The film in `assets/film` loads only when played. Since 2026-12-29 it is the user's own "Little fixes, real impact" (80 s, with sound), used unmodified.
 - Resume is the general `Thribhuvan_P_Software_Engineer.pdf` (2026-12-22). Location is Bengaluru and the degree ends Sep 2026, to match it.
 
 ## 2026-12-29
