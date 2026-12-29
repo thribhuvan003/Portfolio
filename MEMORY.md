@@ -26,3 +26,4 @@
 - Keep `assets/shots/aqua-before.jpg` and `aqua-after.jpg`: the film script outside this repository reads them.
 - From 1181px wide, merged work is a card top-left that mirrors the quote. Check layouts at real browser heights (1366x641, 1536x790), not full-screen ones.
 - Project covers live in `assets/covers`; `assets/shots` stays for the film.
+- Vercel Web Analytics uses the two script tags in `index.html`, not `@vercel/analytics`: the site is plain HTML with no build, so the Next.js component cannot run here.
